@@ -4,6 +4,7 @@ dir="$(cd "$(dirname "$0")" && pwd)"
 cd "$dir"
 "$dir/../../.venv/bin/python" make_tables.py
 OPENBLAS_NUM_THREADS=2 "$dir/../../.venv/bin/python" candidate_separation.py summarize
+OPENBLAS_NUM_THREADS=2 "$dir/../../.venv/bin/python" candidate_separation.py summarize-pc60
 OPENBLAS_NUM_THREADS=2 "$dir/../../.venv/bin/python" finalization_tables.py
 if [[ -d batch_study ]]; then
   OPENBLAS_NUM_THREADS=2 "$dir/../../.venv/bin/python" analyze_batch.py

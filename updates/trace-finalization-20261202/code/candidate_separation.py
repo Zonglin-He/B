@@ -22,6 +22,7 @@ from controls import ControlledTRACE
 SUITES = {
     "coco_object": ("mechanism_obj", 5000, 14, 34, 29, .003),
     "coco_cd": ("mechanism_cd", 500, 28, 4, 5, .0086),
+    "pc60": ("fair_pc60", 5105, 9, 22, 11, .00225),
 }
 OUT = HERE / "candidate_separation_study"
 
@@ -80,6 +81,15 @@ def coverage(model):
     ])
 
 
+def connected_mask_digest(model):
+    digest = hashlib.sha256()
+    for row in model.last_candidate_stats:
+        key = row["batch_idx"], row["class_idx"], row["component_idx"]
+        digest.update(repr(key).encode())
+        digest.update(row["region"].tobytes())
+    return dict(candidate_mask_sha256=digest.hexdigest())
+
+
 def recorded(dataset):
     name, images, batch, k, steps, lr = SUITES[dataset]
     path = SOURCE / name / "quality/protocol.json"
@@ -92,9 +102,11 @@ def recorded(dataset):
     return name, ref
 
 
-def run(dataset):
+def run(dataset, arm="quality"):
     name, ref = recorded(dataset)
-    sys.argv[:] = [sys.argv[0], name, dataset, "quality", "--transitions"]
+    is_union = arm == "quality"
+    assert is_union or dataset == "pc60"
+    sys.argv[:] = [sys.argv[0], name, dataset, arm, "--transitions"]
     original_episodes, original_model = evaluate.episodes_for, evaluate.build_model
 
     def ordered(args, ds, cfg):
@@ -107,15 +119,17 @@ def run(dataset):
     def model(args, cfg, classes, roles):
         assert list(classes) == ref["queries"]
         device_model, actual = original_model(args, cfg, classes, roles)
-        assert isinstance(device_model, ClassUnionTRACE)
+        assert isinstance(device_model, ClassUnionTRACE) == is_union
         assert json.loads(json.dumps(actual, default=str)) == ref["method_config"]
-        return device_model, dict(actual, candidate_partition="per_input_predicted_query_union_before_top_k")
+        if is_union:
+            actual = dict(actual, candidate_partition="per_input_predicted_query_union_before_top_k")
+        return device_model, actual
 
-    evaluate.ControlledTRACE = ClassUnionTRACE
+    evaluate.ControlledTRACE = ClassUnionTRACE if is_union else ControlledTRACE
     evaluate.episodes_for = ordered
     evaluate.build_model = model
     evaluate.OUT = OUT
-    evaluate.run(evaluate.parse_args(), episode_details=coverage)
+    evaluate.run(evaluate.parse_args(), episode_details=coverage if is_union else connected_mask_digest)
 
 
 def compare(full, union):
@@ -171,12 +185,58 @@ def summarize():
         print(row, flush=True)
 
 
+def summarize_pc60():
+    name, n, _, _, steps, _ = SUITES["pc60"]
+    full = load_cell(SOURCE / name / "quality/result.json")
+    union, confidence, uniform = (load_cell(OUT / name / arm / "result.json")
+                                  for arm in ("quality", "confidence", "uniform"))
+    for cell in (union, confidence, uniform):
+        for key in ("dataset", "backbone", "split", "episode_seed", "sample_episodes",
+                    "dataset_config", "vocabulary", "queries", "order_sha256", "images"):
+            assert cell[0][key] == full[0][key]
+        recipe = cell[0]["method_config"].copy()
+        if cell is union:
+            assert recipe.pop("candidate_partition") == "per_input_predicted_query_union_before_top_k"
+        assert recipe == full[0]["method_config"]
+    for q, p, u in zip(full[2], confidence[2], uniform[2], strict=True):
+        assert q["images"] == p["images"] == u["images"]
+        assert q["steps"] == p["steps"] == u["steps"] == steps
+        assert q["selected_candidates"] == p["selected_candidates"] == u["selected_candidates"]
+        assert p["candidate_sha256"] == u["candidate_sha256"]
+        assert p["candidate_mask_sha256"] == u["candidate_mask_sha256"]
+        assert p["diagnostics"] == u["diagnostics"] == 0
+        assert len(p["weights"]) == len(u["weights"]) == u["selected_candidates"]
+        assert all(0 < value <= 1.0 for value in p["weights"])
+        assert all(value == 1.0 for value in u["weights"])
+    rows = []
+    for variant, cell in (
+        ("w/o Candidate Separation", union),
+        ("w/o Source Tracing", confidence),
+        ("w/o Reliability Weighting", uniform),
+        ("Full TRACE", full),
+    ):
+        lo, hi = compare(full, cell) if cell is union else interval(full, cell)
+        rows.append(dict(variant=variant, images=n, mIoU=cell[1]["mIoU"],
+                         full_minus_variant=full[1]["mIoU"]-cell[1]["mIoU"],
+                         ci95_lower=lo, ci95_upper=hi, order_sha256=full[0]["order_sha256"],
+                         reference_origin="existing fair_pc60" if cell is full else "new evaluation"))
+    with (OUT / "pc60_ablation.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    for row in rows:
+        print(row, flush=True)
+
+
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=("run", "summarize"))
+    p.add_argument("command", choices=("run", "summarize", "summarize-pc60"))
     p.add_argument("dataset", nargs="?", choices=SUITES)
+    p.add_argument("arm", nargs="?", choices=("quality", "confidence", "uniform"), default="quality")
     args = p.parse_args()
     if args.command == "run":
-        run(args.dataset)
+        run(args.dataset, args.arm)
+    elif args.command == "summarize-pc60":
+        summarize_pc60()
     else:
         summarize()

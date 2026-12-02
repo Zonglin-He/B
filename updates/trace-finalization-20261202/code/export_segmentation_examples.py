@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from PIL import Image, ImageDraw, ImageFont
 
-from candidate_separation import HERE, SOURCE, SUITES, evaluate, load_cell, recorded
+from candidate_separation import HERE, SOURCE, evaluate, load_cell, recorded
 from summarize import mean_iou
 from trace_ovss.cli import build_patch_image_ids, build_patch_valid_mask, set_global_seed
 from trace_ovss.data.datasets import CLIP_MEAN, CLIP_STD, trace_collate
@@ -193,4 +193,4 @@ def render(cases):
 if __name__ == "__main__":
     torch.set_num_threads(2)
     set_global_seed(0)
-    render([example for name in SUITES for example in replay(name)])
+    render([example for name in TITLE for example in replay(name)])

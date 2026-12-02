@@ -119,12 +119,29 @@ def separation():
         [("w/o Candidate Separation", *(contrast(r) for r in by_dataset), "--")])
     tab("table_candidate_separation_row.tex",
         [("w/o Candidate Separation", *(fmt(r["class_union_mIoU"]) for r in ordered))])
+    by_name = (("coco_object", "COCO Object"), ("coco_cd", "COCO-CD"), ("pc60", "PC60"))
     tab("table_candidate_separation_details.tex", [
         (label, f"{int(row['images']):,}", fmt(row["full_mIoU"]), fmt(row["class_union_mIoU"]),
          fmt(row["full_selected_per_image"]), fmt(row["class_union_selected_per_image"]),
          f"{100*float(row['class_union_token_coverage']):.4f}")
-        for label,row in zip(("COCO Object","COCO-CD"),ordered,strict=True)
+        for key, label in by_name for row in (records[key],)
     ])
+
+
+def four_way_ablation():
+    with (OUT/"candidate_separation_study/pc60_ablation.csv").open() as stream:
+        pc60 = list(csv.DictReader(stream))
+    with (OUT/"candidate_separation_study/paired.csv").open() as stream:
+        unions = {r["dataset"]: float(r["class_union_mIoU"]) for r in csv.DictReader(stream)}
+    expected = ("w/o Candidate Separation", "w/o Source Tracing", "w/o Reliability Weighting", "Full TRACE")
+    assert tuple(r["variant"] for r in pc60) == expected
+    rows = [
+        (row["variant"], *(fmt(unions[ds] if arm is None else read(suite, arm)[1]["mIoU"])
+                           for ds, suite in (("coco_object", "mechanism_obj"), ("coco_cd", "mechanism_cd"))),
+         fmt(row["mIoU"]))
+        for row, arm in zip(pc60, (None, "confidence", "uniform", "quality"), strict=True)
+    ]
+    tab("table_four_ablations.tex", rows)
 
 
 if __name__ == "__main__":
@@ -135,3 +152,4 @@ if __name__ == "__main__":
     independent()
     if not args.existing_only:
         separation()
+        four_way_ablation()

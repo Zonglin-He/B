@@ -275,6 +275,7 @@ Connected components improve mIoU over class unions by 0.48 points
 on COCO Object (95\% interval [$+0.02$, $+0.91$]) and 2.90 points on
 COCO-CD ([$+1.63$, $+4.23$]). Class unions cover nearly all valid
 tokens on both datasets while producing fewer regions per image.
+On PC60, the difference is $-0.03$ points ([$-0.17$, $+0.10$]).
 Table~\ref{tab:candidate-separation-details} gives the absolute scores,
 candidate counts and coverage for this ablation.
 
@@ -725,9 +726,38 @@ Dataset & Images & Full & Class union & Full regions/img & Union regions/img & U
 \bottomrule
 \end{tabular}
 \caption{Absolute mIoU, average selected candidates per image, and class-union
-token coverage (\%). These full-split operating points match the component
-controls in Table~\ref{tab:mechanism}.}
+token coverage (\%). The COCO rows match the operating points in
+Table~\ref{tab:mechanism}. PC60 follows the Full TRACE protocol in
+Table~\ref{tab:main}.}
 \label{tab:candidate-separation-details}
+\end{table}
+
+\subsection{Four-way ablation on PC60}
+We evaluate the same four variants on the full 5,105-image PC60 split
+with ViT-L/14, nine images per episode, $K=22$, eleven updates, and a
+learning rate of 0.00225. Source tracing is removed by using initial
+confidence to weight connected candidates. Removing reliability weighting
+assigns uniform weights to those connected candidates.
+The comparisons use the Full TRACE record from Table~\ref{tab:main}
+and reproduce its episode order and inference protocol.
+The two weighting controls use identical connected candidate masks.
+Full TRACE improves on initial-confidence weighting by 0.24 mIoU
+points (95\% interval [$+0.09$, $+0.38$]) and on uniform weighting by
+0.28 points ([$+0.13$, $+0.42$]).
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Variant & COCO Object & COCO-CD & PC60 \\
+\midrule
+\tableinput{table_four_ablations.tex}
+\bottomrule
+\end{tabular}
+\caption{Pooled mIoU for the candidate-separation, source-tracing, and
+reliability-weighting ablations on the three full evaluation splits.}
+\label{tab:four-way-ablation}
 \end{table}
 
 \subsection{TENT on matched COCO-CD episodes}
