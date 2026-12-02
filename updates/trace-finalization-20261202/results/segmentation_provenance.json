@@ -1,0 +1,142 @@
+[
+  {
+    "case": "coco_object_gain",
+    "dataset": "coco_object",
+    "image_name": "000000377239.jpg",
+    "episode_index": 233,
+    "episode_images": [
+      "000000376478.jpg",
+      "000000376625.jpg",
+      "000000376856.jpg",
+      "000000376900.jpg",
+      "000000377000.jpg",
+      "000000377113.jpg",
+      "000000377239.jpg",
+      "000000377368.jpg",
+      "000000377393.jpg",
+      "000000377486.jpg",
+      "000000377497.jpg",
+      "000000377575.jpg",
+      "000000377588.jpg",
+      "000000377635.jpg"
+    ],
+    "order_sha256": "ac28d1a5af38146c70a6998d765cae628e10426f4e985295cf5810ad0890d154",
+    "episode_trace_minus_confidence": 1.1507491482063728,
+    "image_gt_present_foreground_iou": {
+      "confidence": 33.86157932949329,
+      "quality": 39.80461480450841
+    },
+    "checks": "exact per-class intersection and union match on full episodes for both arms"
+  },
+  {
+    "case": "coco_object_loss",
+    "dataset": "coco_object",
+    "image_name": "000000097278.jpg",
+    "episode_index": 59,
+    "episode_images": [
+      "000000097230.jpg",
+      "000000097278.jpg",
+      "000000097337.jpg",
+      "000000097585.jpg",
+      "000000097679.jpg",
+      "000000097924.jpg",
+      "000000097988.jpg",
+      "000000097994.jpg",
+      "000000098018.jpg",
+      "000000098261.jpg",
+      "000000098287.jpg",
+      "000000098392.jpg",
+      "000000098497.jpg",
+      "000000098520.jpg"
+    ],
+    "order_sha256": "ac28d1a5af38146c70a6998d765cae628e10426f4e985295cf5810ad0890d154",
+    "episode_trace_minus_confidence": -0.9725461976134522,
+    "image_gt_present_foreground_iou": {
+      "confidence": 33.61835475916783,
+      "quality": 28.989710833152532
+    },
+    "checks": "exact per-class intersection and union match on full episodes for both arms"
+  },
+  {
+    "case": "coco_cd_gain",
+    "dataset": "coco_cd",
+    "image_name": "000000218875.jpg",
+    "episode_index": 6,
+    "episode_images": [
+      "000000198516.jpg",
+      "000000202186.jpg",
+      "000000205440.jpg",
+      "000000206542.jpg",
+      "000000208011.jpg",
+      "000000208861.jpg",
+      "000000209289.jpg",
+      "000000209558.jpg",
+      "000000210060.jpg",
+      "000000210259.jpg",
+      "000000215223.jpg",
+      "000000215554.jpg",
+      "000000216103.jpg",
+      "000000218454.jpg",
+      "000000218875.jpg",
+      "000000220922.jpg",
+      "000000222659.jpg",
+      "000000226664.jpg",
+      "000000227218.jpg",
+      "000000227245.jpg",
+      "000000227909.jpg",
+      "000000228185.jpg",
+      "000000229387.jpg",
+      "000000233005.jpg",
+      "000000234293.jpg",
+      "000000236747.jpg",
+      "000000237193.jpg",
+      "000000237423.jpg"
+    ],
+    "order_sha256": "fc2dd78faf9554389a1bf7c2ac0abf0802b3a2c6c39ca32168f7160d1962a1b3",
+    "episode_trace_minus_confidence": 7.276529431724498,
+    "image_gt_present_foreground_iou": {
+      "confidence": 41.267090313884076,
+      "quality": 48.019989399560835
+    },
+    "checks": "exact per-class intersection and union match on full episodes for both arms"
+  },
+  {
+    "case": "coco_cd_loss",
+    "dataset": "coco_cd",
+    "image_name": "000000505573.jpg",
+    "episode_index": 17,
+    "episode_images": [
+      "000000573935.jpg",
+      "000000575219.jpg",
+      "000000576850.jpg",
+      "000000580539.jpg",
+      "000000580741.jpg",
+      "000000001675.jpg",
+      "000000061333.jpg",
+      "000000068078.jpg",
+      "000000072813.jpg",
+      "000000118515.jpg",
+      "000000131131.jpg",
+      "000000172330.jpg",
+      "000000176857.jpg",
+      "000000209747.jpg",
+      "000000222235.jpg",
+      "000000236784.jpg",
+      "000000260925.jpg",
+      "000000263463.jpg",
+      "000000295478.jpg",
+      "000000311190.jpg",
+      "000000405306.jpg",
+      "000000505573.jpg",
+      "000000534270.jpg",
+      "000000565391.jpg"
+    ],
+    "order_sha256": "fc2dd78faf9554389a1bf7c2ac0abf0802b3a2c6c39ca32168f7160d1962a1b3",
+    "episode_trace_minus_confidence": -0.7974879024108503,
+    "image_gt_present_foreground_iou": {
+      "confidence": 68.78088656039833,
+      "quality": 63.20300383642151
+    },
+    "checks": "exact per-class intersection and union match on full episodes for both arms"
+  }
+]

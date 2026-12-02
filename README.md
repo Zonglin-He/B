@@ -1,5 +1,9 @@
 # B: TRACE Experiment Results
 
+## December 2 Candidate-separation follow-up
+
+[Final class-union ablations and updated manuscript](updates/trace-finalization-20261202/README.md) with the matched COCO Object and COCO-CD results, episode evidence, and final segmentation examples.
+
 ## December 2 Two-view TRACE revision
 
 [Revised manuscript, TRACE code, and experiment evidence](updates/trace-two-view-20261202/README.md) with the eight-dataset local MLMP comparison, reviewer controls, backbone transfer, and latency studies.
