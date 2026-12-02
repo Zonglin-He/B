@@ -1,0 +1,224 @@
+{
+  "dataset": "Waterbirds-Seg",
+  "dataset_key": "waterbirds_seg",
+  "suite": "heldout_wb_b16",
+  "full_split_images": 2568,
+  "episode_index_zero_based": 115,
+  "image_index_zero_based": 11,
+  "episode_batch": 16,
+  "episode_image_ids": [
+    "images/133.White_throated_Sparrow/White_Throated_Sparrow_0072_129203.jpg",
+    "images/133.White_throated_Sparrow/White_Throated_Sparrow_0076_129088.jpg",
+    "images/133.White_throated_Sparrow/White_Throated_Sparrow_0105_128814.jpg",
+    "images/133.White_throated_Sparrow/White_Throated_Sparrow_0109_129066.jpg",
+    "images/133.White_throated_Sparrow/White_Throated_Sparrow_0121_129201.jpg",
+    "images/134.Cape_Glossy_Starling/Cape_Glossy_Starling_0002_129310.jpg",
+    "images/134.Cape_Glossy_Starling/Cape_Glossy_Starling_0007_129345.jpg",
+    "images/134.Cape_Glossy_Starling/Cape_Glossy_Starling_0013_129244.jpg",
+    "images/134.Cape_Glossy_Starling/Cape_Glossy_Starling_0015_129266.jpg",
+    "images/134.Cape_Glossy_Starling/Cape_Glossy_Starling_0016_129464.jpg",
+    "images/134.Cape_Glossy_Starling/Cape_Glossy_Starling_0050_129274.jpg",
+    "images/134.Cape_Glossy_Starling/Cape_Glossy_Starling_0068_129446.jpg",
+    "images/134.Cape_Glossy_Starling/Cape_Glossy_Starling_0081_129220.jpg",
+    "images/135.Bank_Swallow/Bank_Swallow_0012_129518.jpg",
+    "images/135.Bank_Swallow/Bank_Swallow_0019_129788.jpg",
+    "images/135.Bank_Swallow/Bank_Swallow_0029_129751.jpg"
+  ],
+  "image_id": "images/134.Cape_Glossy_Starling/Cape_Glossy_Starling_0068_129446.jpg",
+  "original_image_file": "original.jpg",
+  "image_mIoU": {
+    "MLMP": 39.9645437379986,
+    "TRACE": 40.47591084189446
+  },
+  "image_counts": {
+    "MLMP": [
+      [
+        38041,
+        4197,
+        0
+      ],
+      [
+        45979,
+        11295,
+        840
+      ]
+    ],
+    "TRACE": [
+      [
+        38066,
+        4163,
+        0
+      ],
+      [
+        45956,
+        10786,
+        1381
+      ]
+    ]
+  },
+  "metric": "Mean IoU over labels with nonzero union, with the evaluation ignore mask",
+  "label_vocabulary": [
+    "background",
+    "landbird",
+    "waterbird"
+  ],
+  "active_queries": [
+    "background",
+    "landbird",
+    "waterbird"
+  ],
+  "order_sha256": "76c25bc37c3c571d8853b6014d826b425630264b38feac653ef8c09fe43ad268",
+  "dataset_config": {
+    "dataset": "WaterbirdsSegDataset",
+    "data_subdir": "waterbirds_seg/correlation_0.95",
+    "resize": [
+      224,
+      224
+    ],
+    "patch_size": [
+      224,
+      224
+    ],
+    "patch_stride": 112,
+    "batch_size": 16,
+    "lr": 0.003,
+    "steps": 4,
+    "trace_max_regions": 7,
+    "trace_view_batch_size": 8,
+    "class_extensions": false,
+    "data_dir": "/home/administ/TRACE/data/waterbirds_seg/correlation_0.95"
+  },
+  "method_config": {
+    "MLMP": {
+      "ovss_type": "naclip",
+      "ovss_backbone": "ViT-L/14",
+      "lr": 0.001,
+      "steps": 10,
+      "device": "cuda",
+      "vision_outputs": [
+        -1,
+        -2,
+        -3,
+        -4,
+        -5,
+        -6,
+        -7,
+        -8,
+        -9,
+        -10,
+        -11,
+        -12,
+        -13,
+        -14,
+        -15,
+        -16,
+        -17,
+        -18
+      ],
+      "alpha_cls": 1.0,
+      "prompt_dir": "/home/administ/TRACE/outputs/mlmp_comparison/upstream/prompts.yaml"
+    },
+    "TRACE": {
+      "backbone": "ViT-L/14",
+      "lr": 0.003,
+      "steps": 4,
+      "trace_max_regions": 7,
+      "trace_view_batch_size": 8,
+      "vision_outputs": [
+        -1,
+        -2,
+        -3,
+        -4,
+        -5,
+        -6,
+        -7,
+        -8,
+        -9,
+        -10,
+        -11,
+        -12,
+        -13,
+        -14,
+        -15,
+        -16,
+        -17,
+        -18
+      ],
+      "cls_entropy_weight": 0,
+      "trace_reliability_mode": "two-view",
+      "device": "cuda"
+    }
+  },
+  "episode_verification": {
+    "MLMP": {
+      "mode": "replayed with original evaluator",
+      "exact_counts_match": true,
+      "archived_counts": [
+        [
+          637017,
+          89585,
+          0
+        ],
+        [
+          710729,
+          148999,
+          19302
+        ]
+      ],
+      "replay_counts": [
+        [
+          637017,
+          89585,
+          0
+        ],
+        [
+          710729,
+          148999,
+          19302
+        ]
+      ],
+      "absolute_count_differences": [
+        0,
+        0
+      ],
+      "archived_mIoU": 49.917747209606155,
+      "replay_mIoU": 49.917747209606155
+    },
+    "TRACE": {
+      "mode": "replayed with original evaluator",
+      "exact_counts_match": true,
+      "archived_counts": [
+        [
+          632853,
+          86233,
+          0
+        ],
+        [
+          710385,
+          142300,
+          33861
+        ]
+      ],
+      "replay_counts": [
+        [
+          632853,
+          86233,
+          0
+        ],
+        [
+          710385,
+          142300,
+          33861
+        ]
+      ],
+      "absolute_count_differences": [
+        0,
+        0
+      ],
+      "archived_mIoU": 49.895118668911785,
+      "replay_mIoU": 49.895118668911785
+    }
+  },
+  "trace_prediction_source": "Replayed heldout_wb_b16/quality",
+  "selection": "Median paired episode mIoU difference among full batches, then median paired image mIoU difference among images with ground-truth foreground"
+}

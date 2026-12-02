@@ -1,6 +1,6 @@
 # TRACE candidate-separation follow-up · 2026-12-02
 
-[Updated paper](paper/main.pdf) · [Table 2 insertion row](paper/table_candidate_separation_row.tex) · [PC60 ablations](results/pc60_ablation.csv) · [Paired results](results/paired.csv) · [Segmentation examples](paper/figures/segmentation_examples.pdf)
+[Updated paper](paper/main.pdf) · [Table 2 insertion row](paper/table_candidate_separation_row.tex) · [PC60 ablations](results/pc60_ablation.csv) · [Paired results](results/paired.csv) · [Segmentation examples](paper/figures/segmentation_examples.pdf) · [MLMP versus TRACE, four datasets](qualitative_mlmp_trace/README.md)
 
 The control forms one mask per predicted query within each model input before the original top-$K$ selection. It computes initial confidence over that mask and uses the same two diagnostic views, objective, schedules, episode order and evaluator as Full TRACE in the component-control suites.
 

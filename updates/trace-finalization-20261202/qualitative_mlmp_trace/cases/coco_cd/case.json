@@ -1,0 +1,218 @@
+{
+  "dataset": "COCO-CD",
+  "dataset_key": "coco_cd",
+  "suite": "matched_cd_b28",
+  "full_split_images": 500,
+  "episode_index_zero_based": 6,
+  "image_index_zero_based": 14,
+  "episode_batch": 28,
+  "episode_image_ids": [
+    "images/train2017/000000198516.jpg",
+    "images/train2017/000000202186.jpg",
+    "images/train2017/000000205440.jpg",
+    "images/train2017/000000206542.jpg",
+    "images/train2017/000000208011.jpg",
+    "images/train2017/000000208861.jpg",
+    "images/train2017/000000209289.jpg",
+    "images/train2017/000000209558.jpg",
+    "images/train2017/000000210060.jpg",
+    "images/train2017/000000210259.jpg",
+    "images/train2017/000000215223.jpg",
+    "images/train2017/000000215554.jpg",
+    "images/train2017/000000216103.jpg",
+    "images/train2017/000000218454.jpg",
+    "images/train2017/000000218875.jpg",
+    "images/train2017/000000220922.jpg",
+    "images/train2017/000000222659.jpg",
+    "images/train2017/000000226664.jpg",
+    "images/train2017/000000227218.jpg",
+    "images/train2017/000000227245.jpg",
+    "images/train2017/000000227909.jpg",
+    "images/train2017/000000228185.jpg",
+    "images/train2017/000000229387.jpg",
+    "images/train2017/000000233005.jpg",
+    "images/train2017/000000234293.jpg",
+    "images/train2017/000000236747.jpg",
+    "images/train2017/000000237193.jpg",
+    "images/train2017/000000237423.jpg"
+  ],
+  "image_id": "images/train2017/000000218875.jpg",
+  "original_image_file": "original.jpg",
+  "image_mIoU": {
+    "MLMP": 62.17644169646373,
+    "TRACE": 66.17931531847823
+  },
+  "image_counts": {
+    "MLMP": [
+      [
+        35491,
+        0,
+        6365
+      ],
+      [
+        43811,
+        0,
+        14685
+      ]
+    ],
+    "TRACE": [
+      [
+        36969,
+        0,
+        6342
+      ],
+      [
+        43834,
+        0,
+        13207
+      ]
+    ]
+  },
+  "metric": "Mean IoU over labels with nonzero union, with the evaluation ignore mask",
+  "label_vocabulary": [
+    "background",
+    "cat",
+    "dog"
+  ],
+  "active_queries": [
+    "background",
+    "cat",
+    "dog"
+  ],
+  "order_sha256": "fc2dd78faf9554389a1bf7c2ac0abf0802b3a2c6c39ca32168f7160d1962a1b3",
+  "dataset_config": {
+    "dataset": "COCOCDDataset",
+    "data_subdir": "coco_cd_ovss",
+    "resize": [
+      224,
+      224
+    ],
+    "patch_size": [
+      224,
+      224
+    ],
+    "patch_stride": 112,
+    "batch_size": 28,
+    "lr": 0.0086,
+    "steps": 5,
+    "trace_max_regions": 4,
+    "trace_view_batch_size": 8,
+    "class_extensions": false,
+    "data_dir": "/home/administ/TRACE/data/coco_cd_ovss"
+  },
+  "method_config": {
+    "MLMP": {
+      "ovss_type": "naclip",
+      "ovss_backbone": "ViT-L/14",
+      "lr": 0.001,
+      "steps": 10,
+      "device": "cuda",
+      "vision_outputs": [
+        -1,
+        -2,
+        -3,
+        -4,
+        -5,
+        -6,
+        -7,
+        -8,
+        -9,
+        -10,
+        -11,
+        -12,
+        -13,
+        -14,
+        -15,
+        -16,
+        -17,
+        -18
+      ],
+      "alpha_cls": 1.0,
+      "prompt_dir": "/home/administ/TRACE/outputs/mlmp_comparison/upstream/prompts.yaml"
+    },
+    "TRACE": {
+      "backbone": "ViT-L/14",
+      "lr": 0.0086,
+      "steps": 5,
+      "trace_max_regions": 4,
+      "trace_view_batch_size": 8,
+      "vision_outputs": [
+        -1,
+        -2,
+        -3,
+        -4,
+        -5,
+        -6,
+        -7,
+        -8,
+        -9,
+        -10,
+        -11,
+        -12,
+        -13,
+        -14,
+        -15,
+        -16,
+        -17,
+        -18
+      ],
+      "cls_entropy_weight": 0,
+      "trace_reliability_mode": "two-view",
+      "device": "cuda"
+    }
+  },
+  "episode_verification": {
+    "MLMP": {
+      "mode": "replayed with original evaluator",
+      "exact_counts_match": false,
+      "archived_counts": [
+        [
+          1027974,
+          120433,
+          118265
+        ],
+        [
+          1161416,
+          167555,
+          214213
+        ]
+      ],
+      "replay_counts": [
+        [
+          1028051,
+          120425,
+          118212
+        ],
+        [
+          1161562,
+          167588,
+          214018
+        ]
+      ],
+      "absolute_count_differences": [
+        138,
+        374
+      ],
+      "archived_mIoU": 71.86538978494771,
+      "replay_mIoU": 71.86609503478837
+    },
+    "TRACE": {
+      "mode": "reused previously verified output",
+      "archive_agrees_with_source_episode": true,
+      "archived_counts": [
+        [
+          1059986,
+          118385,
+          113572
+        ],
+        [
+          1172508,
+          166242,
+          179163
+        ]
+      ]
+    }
+  },
+  "trace_prediction_source": "Verified mask from mechanism_cd/quality, case coco_cd_gain",
+  "selection": "Reuse verified TRACE mask from the previous qualitative case"
+}
