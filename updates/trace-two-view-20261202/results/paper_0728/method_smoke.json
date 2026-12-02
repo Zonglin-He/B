@@ -1,0 +1,54 @@
+[
+  {
+    "method": "tent",
+    "images": 4,
+    "losses": 10,
+    "scores": {
+      "mIoU": 61.65,
+      "mDice": 72.28,
+      "mAcc": 88.78,
+      "aAcc": 92.33
+    },
+    "seconds": 0.408454382995842,
+    "peak_mib": 2765
+  },
+  {
+    "method": "tpt",
+    "images": 4,
+    "losses": 10,
+    "scores": {
+      "mIoU": 62.6,
+      "mDice": 71.0,
+      "mAcc": 68.05,
+      "aAcc": 95.89
+    },
+    "seconds": 0.563539896014845,
+    "peak_mib": 4218
+  },
+  {
+    "method": "mlmp",
+    "images": 4,
+    "losses": 10,
+    "scores": {
+      "mIoU": 63.07,
+      "mDice": 74.06,
+      "mAcc": 95.62,
+      "aAcc": 92.12
+    },
+    "seconds": 0.24643671500962228,
+    "peak_mib": 5539
+  },
+  {
+    "method": "watt",
+    "images": 4,
+    "losses": 5,
+    "scores": {
+      "mIoU": 23.3,
+      "mDice": 35.5,
+      "mAcc": 74.71,
+      "aAcc": 44.43
+    },
+    "seconds": 2.517426162987249,
+    "peak_mib": 5489
+  }
+]

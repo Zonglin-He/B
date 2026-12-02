@@ -1,0 +1,24 @@
+{
+  "seed": 0,
+  "split": "val",
+  "images": 1449,
+  "batch_size": 2,
+  "steps": 10,
+  "lr": 0.001,
+  "class_extensions": true,
+  "order_sha256": "f27e3004124886746e49563b4e134fb0e295597b591cd630406683a801dc3332",
+  "scores": {
+    "trace": {
+      "mIoU": 83.43,
+      "mDice": 90.64,
+      "mAcc": 91.82,
+      "aAcc": 91.61
+    },
+    "trace_cls": {
+      "mIoU": 84.19,
+      "mDice": 91.08,
+      "mAcc": 92.31,
+      "aAcc": 91.97
+    }
+  }
+}

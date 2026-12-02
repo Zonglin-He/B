@@ -1,0 +1,24 @@
+{
+  "seed": 1,
+  "split": "val",
+  "images": 1449,
+  "batch_size": 2,
+  "steps": 10,
+  "lr": 0.001,
+  "class_extensions": true,
+  "order_sha256": "0b983b0a141d51a40b0b31593de4957492d4e7af5c005cc2101a3293d059d598",
+  "scores": {
+    "mlmp": {
+      "mIoU": 83.78,
+      "mDice": 90.83,
+      "mAcc": 91.79,
+      "aAcc": 91.73
+    },
+    "frozen_mlmp": {
+      "mIoU": 78.15,
+      "mDice": 87.34,
+      "mAcc": 87.59,
+      "aAcc": 88.7
+    }
+  }
+}

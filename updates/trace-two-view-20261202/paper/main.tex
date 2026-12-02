@@ -1,0 +1,1848 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,placeins}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\newcommand{\method}{\textsc{Trace}}
+\newcommand{\E}{\mathcal{L}}
+\makeatletter
+\newcommand{\tableinput}[1]{\@@input #1 }
+\makeatother
+\newcommand{\viewbox}[2]{\fbox{\parbox[c][2.8em][c]{0.234\linewidth}{\centering\small\textbf{#1}\\[-0.2ex]\footnotesize #2}}}
+\title{TRACE: Context-Stable Region Support for Open-Vocabulary Segmentation at Test Time}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Entropy minimization turns confident segmentation predictions into self-supervision.
+In open-vocabulary semantic segmentation, a confident prediction inside a region can
+depend on visual evidence elsewhere, so its usefulness as an update target can differ
+from its usefulness at inference.
+We introduce TRACE, which preserves each connected predicted region while changing its
+surroundings in two ways. A frozen pre-update model measures class support on the
+same region in both views, and the smaller support weights the region's entropy.
+This leaves inference on the original image. In matched local comparisons with native MLMP,
+TRACE improves mean intersection over union on seven of eight benchmarks at the
+released batch sizes. With candidates and optimization fixed, replacing initial
+confidence with the two-view score gains 2.13 points on COCO Object, 8.28 on
+COCO-CD, and 6.51 to 9.05 on Waterbirds-Seg across two episode sizes. Effects are
+smaller on VOC21 and ADE20K. On COCO-CD, editing immediate surroundings
+outperforms a distant edit matched for area and RGB change. On COCO Object,
+a one-pair variant and five-update MLMP attain 32.35 and 32.51 mIoU at
+22.41 and 23.54 ms/image. A same-mask confidence control attains 32.44
+at 20.38 ms/image.
+\end{abstract}
+
+\section{Introduction}
+Open-vocabulary semantic segmentation (OVSS) assigns pixel labels from a vocabulary
+specified by text. Vision--language pretraining supports this formulation, while dense
+segmentation must recover local correspondences from representations learned with
+image-level supervision \citep{radford2021clip,hajimiri2025naclip}. Test-time adaptation
+uses an unlabeled deployment image or batch to update the model before prediction.
+Methods such as MLMP sharpen a model's predictions through entropy minimization
+over local and global tokens \citep{noori2025mlmp}.
+
+A spatial token inside a predicted region can encode the region's pixels and content
+elsewhere. Two predictions with similar initial confidences can therefore respond
+differently when their surroundings change. This matters for self-supervision:
+entropy reduction uses the current prediction to change model parameters, so a
+spatially misplaced but confident response can influence other pixels in the same
+image or batch. We call the unresolved dependence of a confident local response on
+its surroundings \emph{confidence-source ambiguity}. A response that depends on the
+scene can still be useful when the unchanged image is segmented. The question for
+adaptation is how much influence that response should have on the update.
+
+TRACE measures whether a connected candidate retains support for its original
+class when its pixels are held fixed and its surroundings change. Two controlled
+views supply a candidate-specific score. This score allocates the entropy objective
+across regions, while the final prediction is made using the original image.
+The key comparison holds candidate construction and optimization fixed while
+changing only the weights. We couple this comparison with a spatially shifted
+intervention, actual segmentation transitions, and matched MLMP runs to distinguish
+the effect of the measured score from the effect of regional aggregation and
+from cross-implementation differences.
+
+\section{Related work}
+\paragraph{Dense test-time adaptation.}
+TENT adapts normalization parameters by entropy minimization
+\citep{wang2021tent}. MLMP combines several visual layers and text prompts with
+spatial and CLS entropy in OVSS \citep{noori2025mlmp}. TRACE uses multi-prompt
+spatial entropy and measures reliability at connected regions. TPT adapts text
+prompt parameters \citep{shu2022tpt}. SemLA retrieves and combines a library of
+pre-trained LoRA adapters for CAT-Seg \citep{qorbani2025semla}. Our local evaluation
+uses a fixed NaCLIP backbone without an adapter library.
+
+\paragraph{Perturbation-based reliability.}
+DeYO selects and weights image-classification examples using entropy and the drop
+in pseudo-label probability after an object-destructive perturbation
+\citep{lee2024deyo}. Our score measures support at fixed spatial positions in the
+same connected region under two surroundings. We test a dense Region-PLPD control
+that preserves the TRACE candidates and loss and substitutes a DeYO-inspired
+weight. ReCAP models regions in embedding space and substitutes a region-confidence
+proxy for entropy \citep{hu2025recap}. TRACE applies its diagnostic to connected
+regions on the image token grid and retains entropy as the optimization objective.
+Recent OVSS adaptation work also studies a different axis of reliability.
+DAF regularizes alignment across a continual sequence of updates
+\citep{doloriel2026daf}, and TPA builds class prototypes from an unlabeled
+deployment pool with a separate DINO encoder \citep{wang2026tpa}.
+Our evaluation uses episodic resets and the current episode's images.
+
+\section{Method}
+\label{sec:method}
+Let $x_i$ be a model input in an episode, $\theta_0$ the reset model, and
+$\pi_{\theta_0}(c,u \mid x_i)$ the prompt-aggregated probability of query $c$
+at spatial token $u$. Our implementation uses NaCLIP with multi-layer visual
+features and a fixed bank of text templates. We form a grid of query argmax
+predictions, obtain four-connected components within each predicted query class,
+and select up to $K$ candidates per image. The ranking uses their mean clean
+class probabilities. A candidate $R$ has token set $\Omega_R$ and query $c_R$.
+Selection and the following measurements occur once before the update.
+The pre-update branch uses the normalized mean text embedding across templates
+and combines visual layers with weights proportional to exponentiated negative
+layer entropy, averaged over the spatial tokens of each input. The optimization
+branch uses one distribution per template
+and averages the selected visual layers before projection.
+
+\begin{figure}[t]
+\centering
+\viewbox{Frozen prediction}{Connect same-class tokens}
+\hspace{.012\linewidth}$\longrightarrow$\hspace{.012\linewidth}
+\viewbox{Two diagnostic views}{Preserve the candidate}
+\hspace{.012\linewidth}$\longrightarrow$\hspace{.012\linewidth}
+\viewbox{Detached weight}{Use the lower support}
+\\[.55em]
+\small Weighted regional entropy updates visual LayerNorm. The adapted model
+segments the original image.
+\caption{TRACE computes both support scores with the frozen pre-update model.
+It evaluates each candidate's original query on its original token mask. The
+diagnostic views only contribute scalar weights to the adaptation objective.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Controlled surroundings.}
+We upsample the candidate mask to input resolution with nearest-neighbor
+interpolation, obtaining a binary mask $M_R$. The two diagnostic images use the
+same unmodified candidate. Their surroundings come from two transformations of
+the input:
+\begin{equation}
+ x^{(v)}_R = M_R\odot x_i +(1-M_R)\odot T_v(x_i),
+ \qquad v\in\{\mathrm{weak},\mathrm{pert}\}.
+ \label{eq:views}
+\end{equation}
+$T_{\mathrm{weak}}$ converts the input to grayscale and applies a $9\times9$
+average blur. $T_{\mathrm{pert}}$ reduces contrast about each channel's spatial
+mean by a factor of $0.35$ and cyclically permutes the channels. We measure the
+same query at the original token locations and assign the lower of the two
+region averages:
+\begin{equation}
+ s_{R,v}=\frac{1}{|\Omega_R|}\sum_{u\in\Omega_R}
+ \pi_{\theta_0}(c_R,u\mid x_R^{(v)}),\qquad
+ q_R=\min(s_{R,\mathrm{weak}},s_{R,\mathrm{pert}}).
+ \label{eq:quality}
+\end{equation}
+The lower score gives a conservative summary of the two observed responses.
+Soft transformations retain some geometry and co-occurrence signals, so the
+score measures support under these specified interventions. We use the same
+rule for thing, stuff, and background candidates.
+
+\paragraph{Allocation of the entropy update.}
+Let $p_{\theta,p}(u\mid x_i)$ denote the current distribution over queries under
+text prompt $p$, and $H$ denote categorical entropy. For an episode $E$, TRACE
+uses the following loss with $P$ prompts:
+\begin{equation}
+ h_R(\theta)=\frac{1}{P|\Omega_R|}\sum_{p=1}^{P}\sum_{u\in\Omega_R}
+ H\!\left(p_{\theta,p}(u\mid x_i)\right),\qquad
+ \E_E(\theta)=\frac{\sum_{R\in E}q_Rh_R(\theta)}
+                    {\sum_{R\in E}q_R}.
+ \label{eq:loss}
+\end{equation}
+Averaging within a region gives candidate size no direct multiplier. The
+normalization gives $q_R$ relative influence within the episode. In particular,
+a positive $q_R$ cancels when the loss contains a single region. We detach all
+weights, skip an episode with zero effective weight, and update visual LayerNorm
+affine parameters only. The optimizer and model are reset between episodes.
+After adaptation, dense logits are reconstructed from the original image
+using the standard inference path. TRACE's objective uses the spatial entropy
+term, while official MLMP also uses its CLS entropy term.
+
+\section{Experimental protocol}
+\label{sec:protocol}
+\paragraph{Matched comparisons.}
+We evaluate VOC20 and VOC21 \citep{everingham2015pascal}, PASCAL Context 59 and
+60 \citep{mottaghi2014context}, COCO Object and COCO-Stuff
+\citep{lin2014coco,caesar2018cocostuff}, and two context-sensitive benchmarks,
+COCO-CD and Waterbirds-Seg \citep{achara2026flips}. We use PASCAL Context's
+official validation lists, instance-derived COCO Object masks, and the
+Waterbirds-Seg metadata test split of 2,568 images. We remove the duplicate
+\texttt{bed} query from the COCO Object background aliases for both methods,
+keeping the foreground class. TRACE and upstream MLMP share image and mask
+preprocessing, vocabulary, test IDs, episodes, and the pooled class-IoU
+scorer. Both use NaCLIP ViT-L/14. The methods retain their native implementations,
+objectives and update schedules. The comparison uses the released TRACE batch size on
+each dataset. We separately vary that size on the two context benchmarks.
+Appendix~\ref{app:parameters} lists the settings and selection history.
+
+\paragraph{Measurement.}
+We pool pixel intersections and unions before computing class mIoU. Intervals
+are pointwise 95\% paired bootstrap intervals based on 4,000 resamples of
+complete episodes. An episode is the grouping used for one sequence of
+updates. Sampling it as a unit preserves the dependence between images
+that shared an update. Intervals quantify sampling variability for the
+fixed protocols and observed episode formation. Hyperparameter search
+variability requires a separate evaluation of configuration selection.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrl}
+\toprule
+Dataset & Images & Batch & Frozen & MLMP & TRACE & Difference [95\% interval] \\
+\midrule
+\tableinput{table_main.tex}
+\bottomrule
+\end{tabular}
+\caption{Matched local comparisons on clean inputs. Entries are pooled mIoU
+(\%). Differences are TRACE minus MLMP in percentage points. Batch denotes images
+per shared episode. The frozen reference uses TRACE's inference path
+without updating model parameters.}
+\label{tab:main}
+\end{table}
+
+\section{Results}
+\paragraph{Matched main comparison.}
+Table~\ref{tab:main} gives positive differences versus MLMP on seven datasets
+and gains over the frozen model on all eight. The largest differences versus
+MLMP are on COCO-CD and COCO Object. On VOC20, TRACE is lower by 0.95 points
+and the interval spans zero. A second local comparator changes the conclusion
+on Waterbirds-Seg: TRACE is above MLMP at batch size 16, while TPT obtains
+higher overall mIoU and higher worst-group foreground IoU
+(Table~\ref{tab:groups}). These comparisons characterize the tested operating
+points.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Weighting comparison & COCO Object & COCO-CD & VOC21 \\
+\midrule
+\tableinput{table_mechanism.tex}
+\bottomrule
+\end{tabular}
+\caption{Two-view TRACE minus each alternative, in mIoU points. The candidate
+set, initialization, loss masks, optimizer schedule and evaluator are shared
+within each column. A dash indicates that the paired control was not run.
+Intervals are pointwise.}
+\label{tab:mechanism}
+\end{table}
+
+\paragraph{What the diagnostic adds.}
+We use equal weights, initial class confidence, one view at a time, an
+equal-area shifted mask, and regional PLPD plus entropy weighting as controls
+(Table~\ref{tab:mechanism}). The regional PLPD control uses the decline in
+mean original-class probability after weakening the candidate. Its weight is
+$\exp(0.4\log C-\overline H_R)+\exp(\Delta_R)$, where $C$ is the number of
+active queries, $\overline H_R$ is mean clean entropy within the region,
+and $\Delta_R$ is the probability drop. The common top-$K$ and regional
+loss stay fixed. The shifted-mask control translates the intervention
+mask to a disjoint location where possible, using a deterministic equal-area
+outside mask otherwise. It reads the response and applies the loss on the
+original region. When no disjoint equal-area mask exists it retains the
+native mask, with eligibility recorded separately.
+
+On COCO Object the two-view score gains 2.13 points over confidence weighting,
+1.62 points over the regional PLPD control, and 0.51 points over the shifted
+mask. The two single-view controls are both lower. On COCO-CD, the two-view
+rule strongly improves over confidence, but the gain relative to the
+perturbed-surroundings view alone is 0.18 points with an interval crossing
+zero. On VOC21, uniform and confidence scores perform comparably to TRACE.
+The three-view comparison stays near zero wherever measured. These results
+locate an advantage of the diagnostic score in specific settings, with
+the clearest evidence for the combination of two views on COCO Object.
+
+\paragraph{Label-purity reference.}
+We keep the same candidates and update schedule and use the fraction of
+correctly labeled pixels in each candidate as its weight. On COCO-CD, the
+episode-averaged weighted purity is 87.0\% with these label-informed
+weights and 63.3\% with TRACE weights. The mean background share of the
+region weight is 61.6\% for the oracle and 39.8\% for TRACE.
+The oracle's mIoU is 1.27 points lower (95\% interval [$-2.24$, $-0.28$]).
+Holding the total weight of each class at its TRACE value and allocating
+that weight by purity within the class raises mIoU by 2.49 points over the
+raw oracle and by 1.22 over TRACE (95\% interval [$+0.74$, $+1.73$]).
+This control separates allocation across classes from allocation within
+each class in the same regional objective. On the 504-image
+COCO Object subset, the oracle scores 1.84 points higher (95\% interval
+[$-0.19$, $+3.47$]). Both oracle variants use test labels
+(Table~\ref{tab:oracle}, Appendix~\ref{app:oracle}).
+
+\paragraph{Class and within-class allocation.}
+The oracle comparison motivates a label-free factorial test. On the same
+frozen regions, we choose the total weight per predicted class and the
+relative weight within each class from either initial confidence or
+two-view support. On COCO-CD with four images per episode, the main
+effect of switching class totals to two-view support is $+8.75$ mIoU
+points (95\% interval [$+6.12$, $+11.41$]). Switching the weights within
+class gives $+3.59$ points ([$+2.60$, $+4.62$]). With sixteen images per
+episode, the two effects are $+9.82$ and $+4.95$ points. Both factors
+contribute in this setting, and the class-total effect is larger in
+both batch sizes. On ADE20K the two effects are $+0.09$ and $+0.04$
+points, with intervals spanning zero (Appendix~\ref{app:weight-factor}).
+
+\paragraph{Alignment at the first update.}
+We compute how a small descent step on each candidate's entropy would
+change a labeled segmentation loss at the reset model. On COCO-CD the
+mean within-episode rank correlation with this directional utility is
+$+0.326$ for two-view support and $-0.067$ for initial confidence.
+The paired difference is $+0.393$ (95\% interval [$+0.341$, $+0.443$]).
+The corresponding correlation differences on COCO Object and ADE20K
+are close to zero. Across the three datasets, adding the two-view score
+to an offline predictor with confidence, clean entropy, area and class
+gives no clear positive improvement in held-out rank correlation.
+Including labeled candidate purity in both predictors yields the same
+conclusion. The rank results limit the first-order explanation to the
+COCO-CD comparison with raw confidence (Table~\ref{tab:gradient-audit}).
+
+\paragraph{Location controls with intact candidate pixels.}
+The shifted-mask control can modify pixels of the actual candidate.
+We also compare two controls that preserve every candidate pixel.
+For each candidate, we sort the token complement by distance to the region
+and modify either the closest or the farthest half, with equal edited area
+in both arms. Candidate readout, transforms, number of views and optimization
+stay fixed. The nearby-edit arm gains 1.90 points on full COCO-CD and
+0.06 points on the COCO Object subset (Table~\ref{tab:location}).
+On COCO-CD, editing the nearby half comes within 0.09 points of editing
+the entire complement. On COCO Object, the near-versus-far interval
+spans zero. Matching the RGB RMS change for each candidate and view
+gives a near-minus-far difference of 1.94 points on COCO-CD
+(95\% interval [$+0.83$, $+2.97$]). The corresponding difference on COCO
+Object is 0.50 points ([$-0.10$, $+1.07$])
+(Table~\ref{tab:context-energy}).
+
+\paragraph{Interaction with CLS entropy.}
+The methods in Table~\ref{tab:main} differ in their native loss and update
+schedules. To isolate the effect of adding CLS entropy, we cross uniform
+dense entropy and our weighted spatial objective with CLS coefficients 0
+and 1 inside the same standalone adapter. We use the same episode list,
+backbone, learning rate and update steps in all four cells. CLS improves
+uniform dense entropy by 5.10 points on COCO-CD and by 1.90 points on the
+COCO Object subset. It lowers two-view TRACE by 4.63 and 1.22 points under
+these same settings. In both cases, the interaction interval excludes zero
+(Table~\ref{tab:objective}). This establishes that spatial weighting and
+CLS entropy interact at the tested operating points.
+
+\paragraph{Changes to actual predictions.}
+For the native two-view update, we compare candidate regions whose
+pre-update predicted class, raw confidence, area, and initial token-grid
+accuracy fall in the same strata. We use confidence bins of width 0.05,
+base-two logarithmic area bins, and accuracy bins of width 0.10. Within each
+stratum, we compare the bottom and top quarters of the two-view score. The
+binary endpoint is an actual top-1 segmentation transition on initially
+correct valid candidate tokens. Ground truth is used for this analysis
+after adaptation.
+
+On COCO Object, the matched groups contain 24,967 candidates each and cover
+29.6\% of candidates. Correct-to-wrong transitions are 6.12\% for the lower
+score group and 3.91\% for the higher score group. The difference is
+2.21 percentage points (95\% interval [1.67, 2.77]). The matched group mean
+class confidence is 0.743 and 0.744, and mean initial accuracy is 0.926 in
+both groups. On COCO-CD, the corresponding low-minus-high difference is
+0.46 points, with an interval of [-0.07, 1.30]. This comparison estimates
+an association within the represented strata during the joint episode
+update. The fixed-candidate comparisons directly assess effects of changing
+the weights used by the optimizer.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/context_cases.pdf}
+\caption{Two illustrative COCO-CD candidates of the same class with close initial
+confidence and at least 90\% initial token accuracy. The amber outlines mark
+the original predicted masks. The panels show the actual diagnostic images.
+The cases were selected after evaluation to illustrate a lost-versus-retained
+contrast. Table~\ref{tab:mechanism} gives the aggregate controls.}
+\label{fig:cases}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrlrrl}
+\toprule
+Dataset & Batch & Order & TRACE & MLMP & Difference [95\% interval] \\
+\midrule
+\tableinput{table_batch.tex}
+\bottomrule
+\end{tabular}
+\caption{Sensitivity to batch size and episode ordering. Methods share the
+episodes within each row. Comparisons across rows change the episode protocol.}
+\label{tab:batch}
+\end{table}
+
+\paragraph{Episode size and context groups.}
+Table~\ref{tab:batch} shows that the advantage over MLMP on COCO-CD changes
+from $-4.93$ at batch size 4 to $+4.19$ at batch size 28. The advantage
+persists at $+3.09$ in the shuffled batch-28 evaluation. Waterbirds-Seg has
+a similar sign change across batches 2 and 16. At batch size 28 on COCO-CD,
+TRACE obtains 73.10 versus 68.06 mIoU on the context-aligned images and
+76.67 versus 73.35 on the context-conflicting images. The objective couples
+weight allocation across an episode, and changing its size also changes
+the images used to estimate one update. The observed effect is therefore
+conditional on batch composition and adaptation dynamics.
+An additional shuffled-episode comparison equalizes the total contribution of
+each eligible image while retaining the same candidate weights within the image.
+This change lowers COCO-CD mIoU by 1.31 points at batch size 4 and has
+intervals spanning zero in the four other conditions. Differences across batch
+sizes persist with both normalizations (Table~\ref{tab:imagenorm}).
+
+On 496 COCO-CD images, we also compare episode arrangements built from
+common 16-image blocks. Four-image episodes that mix classes, scenes, or
+both give changes whose intervals span zero for TRACE relative to homogeneous
+four-image episodes. Both mixed episode sizes contain the same proportions
+of class and scene combinations. Increasing from four to 16 images per
+episode raises TRACE by 6.38 points (95\% interval [3.88, 9.02]), lowers
+MLMP by 0.63 points, and moves the frozen reference by less than 0.01 points.
+The effects of episode size persist when coarse class and scene proportions
+are held fixed (Table~\ref{tab:composition}).
+
+Giving each represented predicted class the same total weight improves
+the four-image COCO-CD result by 4.28 points (95\% interval [$+1.84$,
+$+6.81$]) in the balanced-block design. The resulting score is 72.72,
+0.90 points above MLMP ([$+0.02$, $+1.89$]). The corresponding change
+at sixteen images is $+0.01$ points. This intervention changes the class
+totals in the loss and preserves the relative two-view scores within
+each class. At four images the normalized mean directional utility
+decreases by 0.058 (95\% interval [$-0.092$, $-0.020$]).
+The first-order diagnostic and the multi-step mIoU comparison therefore
+give different orderings for this change.
+Using each class's mean two-view support as its total weight gives
+73.98 mIoU at four images, an increase of 5.53 points over TRACE
+([$+3.10$, $+8.05$]). It gives 74.95 at sixteen images. At four images and
+equal class totals, replacing initial confidence with two-view support
+within each class adds 1.61 points ([$+0.98$, $+2.26$]).
+The mean background share in these four-image episodes is 39.7\% with
+TRACE, 33.3\% with equal totals, and 46.2\% with mean totals.
+The mean-total variant also improves over TRACE with four-image COCO-CD
+episodes formed without labels, by 5.52 points in the sorted order
+(95\% interval [$+3.31$, $+7.81$]) and 4.52 points in the shuffled
+order ([$+2.21$, $+7.08$]). Its differences relative to MLMP are
+$+0.60$ points in the sorted order ([$-2.57$, $+3.05$]) and $+2.65$
+points in the shuffled order ([$+1.47$, $+3.83$]).
+On the Waterbirds-Seg test split with two images per episode, equal
+class totals improve TRACE by 0.89 points (95\% interval [$+0.36$,
+$+1.42$]) and score 1.75 points below MLMP ([$-2.50$, $-0.99$]).
+Mean class totals improve the two-image result by 1.23 points
+([$+0.70$, $+1.78$]) and score 1.41 points below MLMP
+([$-2.12$, $-0.71$]). At sixteen images, the mean-total variant
+is 3.96 points below TRACE ([$-5.18$, $-2.75$]).
+On the ADE20K validation split the equal-total change is $-0.10$
+points ([$-0.24$, $+0.12$]).
+
+After doubling the candidate pool, we restore the confidence shortlist's
+two-view class totals while retaining the full pool's masks and relative
+weights within each class. This change recovers 0.65 mIoU points on
+COCO-CD (95\% interval [$+0.02$, $+1.30$]) and costs 0.33 points on
+COCO Object ([$-0.45$, $-0.22$]). The corresponding ADE20K difference is
+$-0.05$ points ([$-0.15$, $+0.05$], Table~\ref{tab:class-mass-controls}).
+On Waterbirds-Seg at sixteen images per episode, changing only the weights
+from initial confidence to two-view support raises mIoU from 44.37 to 53.42
+(95\% difference interval [$+7.63$, $+10.43$]) and worst-group foreground IoU
+by 5.84 points ([$+4.42$, $+7.17$]). Two-view weighting places the
+worst-group foreground IoU 4.19 points above native MLMP
+([$+2.71$, $+5.86$], Appendix~\ref{app:waterbirds-score}).
+At two images, the gain over confidence is 6.51 points in mIoU and the
+gap to MLMP is $-2.64$ points.
+
+\paragraph{Perturbations and backbone.}
+On fixed subsets of COCO-CD and COCO Object selected for their large clean
+gains, replacing the perturbed surroundings with noise, random masking, or
+color-statistics transfer gives rank correlations of 0.84--0.92 with the
+default score. The default is 1.08 points above noise on the COCO-CD subset,
+with an interval excluding zero. End-to-end image corruptions applied before
+resize produce positive point differences under noise, blur, and contrast
+changes on these two subsets. The mild-noise interval on COCO Object
+crosses zero. Table~\ref{tab:shift} reports all conditions. Under ViT-B/16,
+we give TRACE and MLMP four configurations each, choose on labeled
+calibration images, and assess on disjoint fixed subsets. The point
+difference is $+1.45$ on VOC21 and $-1.21$ on COCO-CD.
+Table~\ref{tab:backbone} reports uncertainty. These studies show that
+the effect depends on the evaluation distribution and backbone.
+On the full Waterbirds-Seg test split, independent ViT-B/16 validation
+selection gives 54.49 mIoU for two-view weighting, 47.83 for confidence
+weighting, and 55.07 for MLMP. The two-view difference against confidence
+is $+6.66$ points (95\% interval [$+5.11$, $+8.28$]); against MLMP it is
+$-0.57$ points ([$-1.78$, $+0.67$], Appendix~\ref{app:b16-score}).
+
+\paragraph{Untuned benchmark transfer.}
+We evaluate on the entire 2,000-image ADE20K validation split
+\citep{zhou2017ade20k} under one recipe specified before scoring.
+TRACE and MLMP share batches of four, ten update steps and a 0.001 learning
+rate. TRACE uses $K=8$ and the same recipe on both backbones. On ViT-L/14,
+TRACE reaches 16.86 mIoU versus MLMP's 16.23 ($+0.62$, 95\% interval
+[$+0.32$, $+0.88$]). The differences relative to uniform regions and initial
+confidence are 0.12 and 0.13 points, with intervals spanning zero.
+On ViT-B/16 the difference versus MLMP is 0.24 points, also with an interval
+spanning zero. Table~\ref{tab:transfer} gives the complete comparison.
+For 48 classes with typical and atypical scenes defined from the ADE20K
+training masks, the difference relative to initial-confidence weighting is
+$-0.11$ points in both strata. The difference between the two effects is
+$-0.01$ points (95\% interval [$-0.56$, $+0.53$]). This evaluation provides
+little evidence that the two-view score improves over initial confidence
+in either stratum. The native TRACE--MLMP difference is larger in
+typical scenes, at 2.38 points compared with 1.26 in atypical scenes
+(Table~\ref{tab:ade-context}).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & mIoU & ms/image & Peak MiB & Diagnostic views/image \\
+\midrule
+\tableinput{table_cost.tex}
+\bottomrule
+\end{tabular}
+\caption{Measured adaptation plus prediction on the same 504 COCO Object
+images on a single RTX 5090. Timing uses synchronized operations after
+warm-up and excludes data loading and metric computation.}
+\label{tab:cost}
+\end{table}
+
+\paragraph{Computation.}
+The extra diagnostic views affect the two datasets differently. At batch
+size 28 on COCO-CD, both TRACE and MLMP take approximately 36 ms/image in our
+implementation. Table~\ref{tab:cost} gives the COCO Object comparison.
+Two views reduce latency by 8.5\% relative to the historical three-view
+method, with similar mIoU at the full region budget. The default configuration
+is about nine times slower than MLMP on this subset. With $K=4$ and four
+updates, TRACE and MLMP take 39.5 and 38.9 ms/image, respectively, while
+TRACE is 0.40 mIoU lower (95\% interval [-0.76, -0.10]).
+
+\paragraph{Accuracy under a fixed latency budget.}
+Sharing a diagnostic image pair across spatially separated candidates
+reduces latency from 55.8 to 43.2 ms/image on 4,496 reserved COCO Object
+images at $K=8$ and four updates, with a 0.09-point mIoU gain
+(Table~\ref{tab:sharing}). Packing operations frees enough time to raise
+the region cap to $K=12$, which adds 0.21 points (95\% interval
+[$+0.13$, $+0.29$], Table~\ref{tab:packed-budget}). On the full 5,000-image
+validation split, after selecting both operating points on 560 separate
+training images, packed TRACE reaches 30.75 mIoU at 38.26 ms/image.
+Calibrated MLMP reaches 31.86 mIoU at 38.97 ms/image. The paired difference
+is $-1.11$ points (95\% interval [$-1.41$, $-0.84$],
+Table~\ref{tab:train-budget}).
+
+The visual encoder accounts for 17.84 of the 19.84 ms/image spent on
+diagnostic forward calls at that TRACE setting. Capping diagnostics at
+two groups per image uses four probes per image and leaves time for eight
+updates. On the full validation split, the training-selected configuration
+reaches 31.51 mIoU at 38.44 ms/image. This is a gain of 0.76 points over
+the previous packed setting (95\% interval [$+0.46$, $+1.04$]). The
+difference relative to the ten-update MLMP choice is $-0.35$ points (95\% interval
+[$-0.73$, $+0.01$], Table~\ref{tab:group-budget}).
+At the same eight updates and learning rate, changing only the weight
+from initial confidence to grouped two-view support adds 0.34 points
+(95\% interval [$+0.06$, $+0.64$]) and costs 7.01 ms/image.
+
+At a tighter 27.37 ms/image training cap, the selected TRACE variant
+probes 24 candidates and fits the 12 largest. It reaches 31.77 mIoU at
+25.97 ms/image on validation. MLMP with six updates reaches 32.34 mIoU
+at 25.64 ms/image. The paired TRACE--MLMP difference is $-0.57$ points
+(95\% interval [$-1.04$, $-0.12$]). The shorter MLMP setting improves its
+earlier ten-update score by 0.48 points ([$+0.13$, $+0.83$]) and saves
+13.33 ms/image. The selected confidence-only variant reaches 31.49 mIoU
+at 21.99 ms/image. Its gap to grouped TRACE is 0.28 points, with the
+TRACE-minus-confidence interval spanning zero ([$-0.13$, $+0.71$],
+Table~\ref{tab:tight-budget}).
+With the 24-candidate pool and update schedule fixed, selecting regions
+by area or by two-view score improves mIoU by 0.57 or 0.48 points over
+selecting by confidence (Table~\ref{tab:coverage-controls}).
+On the identical area shortlist, two-view weights add 0.20 points over
+initial confidence (95\% interval [$+0.03$, $+0.37$]) and cost 7.17 ms/image.
+
+Using a single pair to probe a third of these fitted regions gives the
+training-selected variant 32.35 mIoU at 22.41 ms/image. Its difference
+from calibrated MLMP is $+0.02$ points (95\% interval [$-0.47$, $+0.48$]).
+It uses 3.23 ms/image less than MLMP. A single pair protecting all fitted
+regions reaches 32.39 mIoU at 22.46 ms/image on the same schedule.
+Replacing the selective score with initial confidence on the same masks
+and schedule reaches 32.44 mIoU at 20.38 ms/image. A five-update MLMP point
+selected under a 22.53 ms/image calibration cap reaches 32.51 mIoU at
+23.54 ms/image. The selective variant scores 0.16 points lower
+([$-0.61$, $+0.26$]) and takes 1.13 ms/image less.
+On the reserved COCO-CD episodes,
+taking one pair for all fitted regions saves 3.65 ms/image relative to
+two pairs and reduces mIoU by 1.43 points ([$-2.69$, $-0.22$]).
+Appendix~\ref{app:selective-probes} gives the matched schedules and
+candidate controls.
+
+\section{Limitations and conclusion}
+TRACE tests the stability of local class support under controlled
+surroundings and uses that score to allocate regional supervision. The
+gain over initial-confidence weighting depends on the candidate shortlist.
+The original shortlist gives gains on COCO Object, COCO-CD, and
+Waterbirds-Seg. On ADE20K, using two-view weights on a two-view shortlist
+slightly reduces mIoU.
+The tests retain some contextual information and can introduce visual
+artifacts, so the interpretation concerns the responses to the specified
+views. Top-$K$ confidence selection excludes some candidates with high
+two-view scores (Appendix~\ref{app:group-budget}), and the estimated
+usefulness of a candidate may change during adaptation. On COCO-CD,
+refreshing weights once raises the selective variant by 0.31 points.
+Using the same diagnostic budget on two initial groups gives higher
+mIoU (Appendix~\ref{app:selective-probes}).
+The class-total controls improve small episodes on COCO-CD, with a
+smaller gain on Waterbirds-Seg and a loss at the packed COCO Object
+operating point. The backbone and latency budget also affect the
+accuracy gains available from the diagnostic views.
+
+\appendix
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\section{Protocol details}
+\label{app:parameters}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Batch & $K$ & Steps & Learning rate & View batch \\
+\midrule
+\tableinput{table_configs.tex}
+\bottomrule
+\end{tabular}
+\caption{TRACE operating points for the matched main comparison.
+MLMP uses learning rate 0.001, 10 steps, and CLS entropy weight 1.}
+\label{tab:configs}
+\end{table}
+All main comparisons use $224\times224$ input tensors and the same resized
+ground-truth masks with dataset-appropriate ignore labels. We apply bilinear
+image resizing and nearest-neighbor mask resizing. For expanded vocabularies,
+we collapse aliases by taking the maximum probability for each canonical
+class at scoring time. Selection and both view scores operate over the
+same active text-query vocabulary before that collapse. Diagnostic images
+are evaluated in bounded view batches. We use the last 18 visual layers for
+ViT-L/14 and the last 12 for ViT-B/16.
+
+The released dataset-specific settings were selected with labeled subsets
+from the training data, typically 512 images per dataset, using segmentation
+mIoU for selection. The historical release also retained rounded rates
+when evaluation mIoU did not decrease. Accordingly, the evaluation sets
+have historical exposure, and native TRACE and MLMP settings have different
+development histories. In the current matched main experiment we make no
+further label-based configuration selection. For ViT-B/16, the four choices
+per method vary the learning rate or number of updates around its fixed
+starting point. VOC21 uses 128 calibration images from VOC training and a
+256-image validation subset. COCO-CD uses a fixed, disjoint split of the
+benchmark for 100 calibration and 256 evaluation images. Results for that
+backbone use only the latter subset.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & mIoU & G0 & G1 & G2 & G3 & Worst \\
+\midrule
+\tableinput{table_groups.tex}
+\bottomrule
+\end{tabular}
+\caption{Waterbirds-Seg test at batch size 16. Group entries are IoU of the
+group's foreground bird class, with backgrounds given by the benchmark
+metadata. Groups 0 and 1 contain landbirds, and groups 2 and 3 contain waterbirds.}
+\label{tab:groups}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Input condition & COCO-CD (248) & COCO Object (252) \\
+\midrule
+\tableinput{table_shift.tex}
+\bottomrule
+\end{tabular}
+\caption{TRACE minus MLMP mIoU on fixed subsets under input change. Each
+condition applies to the original RGB image before resizing, and both
+methods see the same corrupted tensor. Noise standard deviations are 8 and
+24 on the 8-bit scale, Gaussian blur radii are 1 and 3 pixels, and contrast
+scales are 0.8 and 0.4. These are specified subset conditions.}
+\label{tab:shift}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Dataset & Images & MLMP & TRACE & Difference [95\% interval] \\
+\midrule
+\tableinput{table_backbone.tex}
+\bottomrule
+\end{tabular}
+\caption{ViT-B/16 results on fixed subsets after selection using separate
+calibration images and equal trial counts.}
+\label{tab:backbone}
+\end{table}
+
+\subsection{Image-balanced normalization}
+We replace Eq.~\eqref{eq:loss} by the mean of losses normalized separately
+inside each image. Both variants recompute the same candidates on an identical
+shuffled episode list. They share the view construction, optimizer settings
+and final inference path. The image-balanced version keeps the original rule
+for weighting regions within each eligible image.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Dataset & Batch & Pooled & Per image & Difference [95\% interval] \\
+\midrule
+\tableinput{table_normalization.tex}
+\bottomrule
+\end{tabular}
+\caption{Per-image minus pooled normalization for two-view TRACE.
+The comparison uses a new fixed shuffle. Table~\ref{tab:batch} uses
+different episode arrangements.}
+\label{tab:imagenorm}
+\end{table}
+
+\subsection{Controlled episode composition}
+\label{app:composition}
+We partition 496 COCO-CD test images into 31 blocks with four images per
+foreground-class and scene combination. The split contains 125 images per
+combination. We permute each combination with the fixed seed 309277 and use
+124 from each so every block has the same composition. From every block we
+form episodes of four images under each combination of class diversity and
+scene diversity. A fifth condition uses all 16 images as one episode.
+For both adaptation methods, the learning rate and number of updates stay
+fixed across conditions. A frozen NaCLIP reference uses the same input grouping
+and never updates its parameters. Group labels are used to arrange this
+diagnostic and remain absent from both adaptation objectives. Pairing for
+confidence intervals uses the common 16-image blocks.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rllrrrl}
+\toprule
+Batch & Classes & Scenes & Frozen & TRACE & MLMP & TRACE minus MLMP [95\% interval] \\
+\midrule
+\tableinput{table_composition.tex}
+\bottomrule
+\end{tabular}
+\caption{Class and scene diversity in COCO-CD episodes. Both classes or both
+scenes appear in equal proportions whenever a condition mixes that attribute.
+All rows use the same 496 images.}
+\label{tab:composition}
+\end{table}
+
+\subsection{Location of the context edit}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Dataset & Images & Near & Far & Difference [95\% interval] \\
+\midrule
+\tableinput{table_location.tex}
+\bottomrule
+\end{tabular}
+\caption{Equal-area context location control. The two arms preserve every
+pixel inside the original predicted candidate and change the nearest or
+farthest half of the remaining tokens. Differences are near minus far.}
+\label{tab:location}
+\end{table}
+
+For the edit-strength control, let $D_{s,v}$ be the RGB difference from
+the original image to the proposed intervention $v$, masked to the near
+or far region $s$. We compute its RMS over the input tensor and use the
+smaller of the near and far RMS values as the common strength. We
+rescale each difference to that strength for the same candidate and
+view. A zero common strength leaves the image unchanged. The candidate
+and the rest of the unedited pixels retain their original values. We
+hold the episode order, candidate masks and optimization settings fixed
+relative to the equal-area control. The contrasts use paired resampling
+of these common episodes.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrlll}
+\toprule
+Dataset & Images & Matched area & Matched area and RMS & Change after RMS matching \\
+\midrule
+\tableinput{table_context_energy.tex}
+\bottomrule
+\end{tabular}
+\caption{Near-minus-far mIoU contrasts under area and RGB RMS matching.
+Intervals are paired 95\% intervals. The last column compares the two
+near-minus-far contrasts. The maximum realized near--far RMS discrepancy
+is below $8\times10^{-6}$ on the 0--255 RGB scale.}
+\label{tab:context-energy}
+\end{table}
+
+\subsection{Controlled spatial and CLS objectives}
+The dense branch averages entropy over the valid spatial tokens. The regional
+branch uses Eq.~\eqref{eq:loss}. CLS entropy averages the per-template class
+entropy of the final standard-attention CLIP classification token.
+These are controls in one adapter under the regional method's update
+schedule. The native MLMP results use the upstream adapter.
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrl}
+\toprule
+& & \multicolumn{2}{c}{Dense} & \multicolumn{2}{c}{Two-view regional} & \\
+Dataset & Images & CLS 0 & CLS 1 & CLS 0 & CLS 1 & Interaction [95\% interval] \\
+\midrule
+\tableinput{table_objective.tex}
+\bottomrule
+\end{tabular}
+\caption{Spatial objective by CLS entropy factorial. The interaction is the
+change in the regional-minus-dense mIoU contrast when CLS is added.}
+\label{tab:objective}
+\end{table}
+
+\subsection{Label-purity reference}
+\label{app:oracle}
+The label-purity oracle retains TRACE's frozen connected candidates, update
+schedule and inference path. We project each candidate mask onto the scoring
+grid by nearest-neighbor interpolation. Its weight is the fraction of valid
+pixels inside that mask whose ground-truth label matches the query's canonical
+class. A candidate with no valid pixels receives weight zero. These weights
+use the segmentation labels of the evaluated images. Label purity measures
+correctness within the candidate, and an update can also affect predictions
+elsewhere. We evaluate all 500 COCO-CD images and the fixed 504-image COCO
+Object pilot cohort at the respective main settings. The other weighting
+rules are evaluated on the same candidates and episodes.
+
+On COCO-CD we also hold each canonical class's total region weight at its
+TRACE value within the episode. We distribute that weight within the class
+in proportion to candidate purity. A class whose candidates all have zero
+purity retains its TRACE weights.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrl}
+\toprule
+Dataset & Images & Uniform & Confidence & TRACE & Oracle & Oracle minus TRACE [95\% interval] \\
+\midrule
+\tableinput{table_oracle.tex}
+\bottomrule
+\end{tabular}
+\caption{Label-purity oracle and label-free controls at matched candidates
+and update schedules. The oracle weights regions by the agreement of the
+canonical prediction with the semantic mask.}
+\label{tab:oracle}
+\end{table}
+
+\subsection{Class and within-class weights}
+\label{app:weight-factor}
+For a candidate $R$ of canonical class $c$, let $a_R$ supply a class's
+total weight and $b_R$ supply the relative weight within that class. We use
+\begin{equation}
+ w_R(a,b)=
+ \left(\sum_{R':\,c_{R'}=c}a_{R'}\right)
+ \frac{b_R}{\sum_{R':\,c_{R'}=c}b_{R'}}.
+ \label{eq:weight-factor}
+\end{equation}
+Here $c_R$ denotes the canonical class after merging aliases. We cross
+initial confidence and two-view support as the sources of $a$ and $b$.
+The two diagonal settings reproduce initial-confidence weighting and
+TRACE weighting. The two off-diagonal settings exchange their class and
+within-class weights. If the within-class denominator is zero, we divide
+the class weight equally among its candidates. Two further COCO-CD
+controls use either equal class totals or the mean two-view support of
+each class as its total weight. Both distribute weight within the class
+according to two-view support. All settings share the frozen candidates
+and the same adaptation and prediction code.
+Using mean class totals gives $w_R=q_R/n_{c_R}$, where $n_c$ is the
+number of candidates of class $c$ in the episode.
+
+On COCO-CD we use the 496-image design in Appendix~\ref{app:composition},
+with both classes and scenes represented in every episode of four or
+sixteen images. We resample the shared 16-image blocks. On ADE20K we use the
+2,000-image validation split and the fixed ViT-L/14 settings in
+Table~\ref{tab:transfer}, and resample complete episodes.
+The main effect of each source averages its change across the two
+settings of the other source.
+We reuse the frozen two-view scores from the corresponding episodes for
+the ADE20K hybrids and verify the candidate signatures before each use.
+
+For the equal-class variant we also evaluate sorted and shuffled
+four-image episodes on all 500 COCO-CD images and sorted two-image
+episodes on the 2,568-image Waterbirds-Seg test split. These episode
+orders are formed without labels. A COCO-CD control holds class totals
+equal and uses initial confidence for the within-class weights.
+Switching that control to two-view support increases mIoU by 1.24
+points in the sorted order (95\% interval [$+0.73$, $+1.75$]) and 1.34
+points in the shuffled order ([$+0.72$, $+1.93$]).
+We also evaluate mean class totals on Waterbirds-Seg at both episode
+sizes. The worst foreground-group IoU is 27.05 at two images and 24.40
+at sixteen images, compared with 26.73 and 31.02 for TRACE.
+For COCO Object we also use equal class totals at the previously selected
+packed $K=12$ and four-update setting. This comparison uses the same 4,496
+images as the prior latency study, with its previously measured reference
+runs and their fixed settings.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Setting & $C/C$ & $Q/C$ & $C/Q$ & $Q/Q$ & Equal totals & Mean totals \\
+\midrule
+\tableinput{table_weight_factor.tex}
+\bottomrule
+\end{tabular}
+\caption{mIoU under fixed candidates and adaptation schedules.
+The first and second letters denote the source of class totals and
+within-class weights. $C$ is initial confidence and $Q$ is two-view support.
+The equal-total and mean-total columns both use two-view support within class.}
+\label{tab:weight-factor}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+Setting & Class total & Within class & Interaction \\
+\midrule
+\tableinput{table_weight_factor_effects.tex}
+\bottomrule
+\end{tabular}
+\caption{Factorial effects in mIoU points, with paired 95\% intervals.
+The interaction is the change in the within-class effect when switching
+class totals from confidence to two-view support.}
+\label{tab:weight-factor-effects}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lrrrrrll}
+\toprule
+Episode order & $B$ & TRACE & MLMP & Equal totals & Mean totals
+ & Equal minus TRACE & Equal minus MLMP \\
+\midrule
+\tableinput{table_equal_class_confirmation.tex}
+\bottomrule
+\end{tabular}
+\caption{Class-total controls with episode orders formed without labels.
+We evaluate 500 COCO-CD images per order and 2,568 Waterbirds-Seg
+images. Differences are in mIoU points with paired 95\% intervals.}
+\label{tab:class-confirmation}
+\end{table}
+
+\subsection{Candidate gradient audit}
+\label{app:gradient-audit}
+We measure each frozen candidate's local update direction against an
+offline supervised objective. Let $L_{\mathrm{lab}}$ be the pixel
+negative log-likelihood of the inference branch, averaged within
+each ground-truth class present in the episode and then across these
+classes. For expanded vocabularies we take the largest query logit
+per canonical class before normalizing over canonical classes.
+With $H_R$ the mean prompt and token entropy of candidate $R$, its
+directional utility is
+\begin{equation}
+ u_R = \nabla_{\theta} H_R(\theta_0)^{\mathsf T}
+ \frac{\nabla_{\theta} L_{\mathrm{lab}}(\theta_0)}
+ {\|\nabla_{\theta} L_{\mathrm{lab}}(\theta_0)\|_2},
+ \label{eq:gradient-utility}
+\end{equation}
+where $\theta$ contains the adapted visual LayerNorm parameters.
+A positive value indicates that a small entropy descent step on $R$
+decreases the supervised loss to first order. This derivative concerns
+the reset model and the stated supervised objective. We obtain all
+utilities from a single forward-mode directional derivative of the spatial
+entropy map in float32. The candidate masks and scores come from the
+native checkpoint computation. For sampled regions we verify the
+derivative with separate reverse-mode gradients.
+
+We compare the two-view and initial-confidence scores by their mean
+within-episode Spearman correlations with $u_R$. A second comparison adds
+two-view support to a ridge regression using confidence, clean entropy,
+log area and class indicators to predict the within-episode utility rank.
+We also repeat this comparison with labeled candidate purity available to
+both models. The models include quadratic terms for continuous predictors
+and interactions of confidence with purity or two-view support when those
+variables are present. The regressions share the set of regions that cover
+at least one valid label. Five folds hold out entire episodes or COCO-CD
+blocks. The paired intervals resample blocks or episodes and hold the
+fitted fold predictions fixed. The audit uses 496 COCO-CD images at four
+per episode, 504 COCO Object images at fourteen per episode, and all 2,000
+ADE20K validation images at four per episode. The supervised targets appear
+only in this offline analysis.
+
+We also compare the utility averaged with two-view weights and with
+initial-confidence weights. We divide the difference by the episode mean
+of $|u_R|$ before averaging it across episodes.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrlll}
+\toprule
+ & \multicolumn{2}{c}{Raw rank correlation}
+ & \multicolumn{2}{c}{Added rank correlation} & \\
+Dataset & Conf. & Two-view
+ & Without purity & With purity & Utility gap \\
+\midrule
+\tableinput{table_gradient_audit.tex}
+\bottomrule
+\end{tabular}
+\caption{Candidate utility at the reset model. Added rank correlation is
+the held-out change after including two-view support in the predictor.
+The utility gap compares the episode-normalized weighted means using
+two-view support and initial confidence. Intervals are paired 95\% intervals.}
+\label{tab:gradient-audit}
+\end{table}
+
+\subsection{ADE20K transfer}
+We use the challenge archive's 150 foreground label indices and the first
+category name in its class definitions. We map raw label 0 to the ignore
+label and subtract one from valid indices. Both methods share the $224\times224$
+processing and sorted evaluation episodes. No evaluation labels are used to
+choose the recipe. A byte-hash check finds no exact image overlap between the
+ADE20K validation split and the local benchmark image roots used above.
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrrl}
+\toprule
+Backbone & Comparator & Comparator mIoU & TRACE mIoU & Difference [95\% interval] \\
+\midrule
+\tableinput{table_transfer.tex}
+\bottomrule
+\end{tabular}
+\caption{Fixed-recipe transfer on the 2,000-image ADE20K validation split.
+Uniform and confidence controls preserve TRACE's connected candidates and
+optimizer path.}
+\label{tab:transfer}
+\end{table}
+
+\subsection{ADE20K class-conditioned scene context}
+\label{app:ade-context}
+For each class that covers at least 1\% of an image's valid pixels, we use
+the normalized label histogram outside that class as the scene description.
+Using a fixed 80/20 split of the 20,210 training images, we estimate a
+mean scene histogram for each class and smooth it with a global prior
+weighted as ten additional images. We compute the Jensen--Shannon
+divergence of each scene from its class mean. The lower and upper
+quintile cutoffs of the remaining training split define typical and
+atypical class--scene pairs on validation.
+We keep classes with at least 120 fitting examples, 30 cutoff calibration
+examples, and eight validation instances per stratum. Within each stratum
+we pool intersection and union for a class across images in which it
+qualifies for the stratum, then average IoU over the common classes. We
+use segmentation labels for defining the strata and scoring predictions.
+All methods use the same 2,000 validation images and fixed update
+configurations as in Table~\ref{tab:transfer}.
+The median class area is 8.8\% of valid pixels in the typical stratum
+and 10.9\% in the atypical stratum.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llll}
+\toprule
+Comparator & Typical & Atypical & Atypical minus typical \\
+\midrule
+\tableinput{table_ade_context.tex}
+\bottomrule
+\end{tabular}
+\caption{TRACE minus each comparator in class-conditioned IoU on ADE20K.
+The 48 classes contribute 2,135 typical and 2,186 atypical class--image
+pairs. The last column gives the difference between these two gaps.
+Intervals use paired resampling of the original adaptation episodes.}
+\label{tab:ade-context}
+\end{table}
+
+\subsection{Shared diagnostic views}
+We greedily group up to four region masks in each patch. Group members have
+different predicted query indices and lie outside one another's two-step
+four-connected dilation. For a multi-region group, the union covers at most
+one quarter of the token grid. A large single region retains its separate
+views. Each grouped diagnostic preserves the union of the member masks.
+TRACE reads each candidate's support at its own original positions. The
+shared view can retain evidence from another member of the group, so this
+procedure changes the measured scores.
+
+We use 36 episodes (504 COCO Object images) for two pilot budgets, with
+$K=8$ or $16$ and four updates. We then fix $K=8$ and four updates for the
+held-out sharing experiment on the remaining 4,496 images. The grouping
+and separate-view arms share the same original candidate masks and
+episodes. COCO-CD uses its main $K=4$, five-step operating point on all
+500 images.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrl}
+\toprule
+& & \multicolumn{2}{c}{mIoU} & \multicolumn{2}{c}{ms/image} & \\
+Setting & Images & Separate & Shared & Separate & Shared & Difference [95\% interval] \\
+\midrule
+\tableinput{table_sharing.tex}
+\bottomrule
+\end{tabular}
+\caption{Shared minus separate diagnostic views at a common region and
+update budget. The held-out COCO Object images were excluded from the
+sharing pilot.}
+\label{tab:sharing}
+\end{table}
+
+\subsection{Packed implementation and latency calibration}
+\label{app:packed}
+The packed implementation collects winning-query probabilities by batch,
+constructs diagnostic images together, and reads the region scores with
+batched indexed operations. For the update it constructs a fixed token
+weight field within each episode:
+\begin{equation}
+W_i(u) = \frac{1}{\sum_{R\in E}q_R}
+   \sum_{R\in E:\,i(R)=i,\,u\in\Omega_R}\frac{q_R}{|\Omega_R|},
+ \label{eq:packed}
+\end{equation}
+where $i(R)$ is the input index of candidate $R$. Multiplying by
+prompt-mean token entropy and summing over $i,u$ gives
+Eq.~\eqref{eq:loss} in exact arithmetic. The implementations use different
+floating-point reduction orders. On three pilot episodes for each assignment
+of views, the candidates agree, and the largest absolute change in a
+diagnostic score is $1.2\times10^{-7}$. The evaluated predictions can differ
+after iterative updates. In a separate three-episode check for shared views,
+repeating the original computation gives identical segmentation labels,
+and packing changes 1.27--3.05\% of the predicted labels. We measure the
+packed implementation separately.
+
+For shared views, we compare six $(K,\text{updates})$ pairs on the same
+504-image COCO Object pilot at the main learning rate of 0.003. We select the
+highest pilot mIoU among operating points with mean latency at most 105\%
+of native MLMP's latency. The selected configuration and
+the reference $K=8$, four-update setting then run on the other 4,496 images.
+Those images are excluded from configuration selection for this study and
+were used for the earlier fixed sharing comparison. Each timed evaluation
+excludes its first two episodes and measures adaptation plus prediction
+with CUDA synchronization.
+
+We also give MLMP six pilot configurations at the same latency cap. We cross
+8 and 10 updates with learning rates 0.0005, 0.001, and 0.002. One configuration
+uses the native settings. The point with the highest pilot mIoU under the
+cap is evaluated on the same 4,496 images.
+
+On these images, packed $K=12$ reaches 30.31 mIoU at 38.63 ms/image.
+The difference against native MLMP is $-0.04$ points (95\% interval
+[$-0.21$, $+0.11$]), and native MLMP takes 39.28 ms/image. The calibrated
+MLMP reaches 30.90 mIoU at 38.93 ms/image, leading packed TRACE by 0.59
+points (95\% interval [$+0.40$, $+0.80$]). Packed TRACE uses less peak
+allocated GPU memory and has higher 95th-percentile episode time per image.
+Equal class totals at the same packed settings reach 29.15 mIoU at
+38.35 ms/image, 1.16 points below packed TRACE (95\% interval
+[$-1.31$, $-0.99$]).
+
+\begin{table}[!htb]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrlrrr}
+\toprule
+& & & & & \multicolumn{2}{c}{ms/image} & \\
+Method & $K$ & Updates & mIoU & $\Delta$ [95\% interval] & Mean & P95 & MiB \\
+\midrule
+\multicolumn{8}{l}{Calibration on 504 images} \\
+\tableinput{table_latency_pilot.tex}
+\midrule
+\multicolumn{8}{l}{Evaluation on the other 4,496 images} \\
+\tableinput{table_latency_holdout.tex}
+\bottomrule
+\end{tabular}
+\caption{Latency, peak allocated GPU memory, and mIoU for the packed
+implementation on COCO Object. The mIoU differences use native MLMP as
+the reference within each cohort. P95 is the 95th percentile of
+episode times divided by their image counts.}
+\label{tab:packed-budget}
+\end{table}
+
+\subsection{Training-split operating point selection}
+\label{app:train-budget}
+We draw 560 images from COCO train2017 with seed 27821 after excluding
+all COCO val2017 images and COCO-CD test images. The training cohort shares
+no image IDs or exact image files with either of those evaluations. We
+rasterize the instance annotations with the same category IDs and overlap
+order used for the validation masks. A check on 64 randomly selected
+validation annotations reproduces the evaluation masks pixel for pixel.
+Both methods use the same 40 episodes of 14 training images, with episodic
+resets and ground truth used only to score and select configurations.
+
+Each method has eight configurations. For MLMP we cross 8 and 10 updates
+with learning rates 0.001, 0.002, 0.003 and 0.004. For packed TRACE the
+grid covers $K=12$ with four updates at learning rates 0.002, 0.003,
+0.0045 and 0.006, and $K=8$ with five updates at 0.003 and 0.0045.
+The remaining two configurations use mean class totals with $K=12$,
+four updates, and learning rates 0.003 or 0.0045.
+We choose the highest calibration mIoU under a mean latency limit of
+105\% of native MLMP's calibration latency, which gives 41.05 ms/image
+on this training cohort. At their matched learning rates, mean class
+totals reduce calibration mIoU by 0.95 points at 0.003 (95\% interval
+[$-1.19$, $-0.72$]) and 1.38 at 0.0045 ([$-1.70$, $-1.06$]).
+We then evaluate the frozen
+choices and reference settings on all 5,000 COCO Object validation images.
+Previous experiments evaluated these validation images. This split keeps
+them separate from the configuration selection in the present study.
+Selection improves TRACE by 0.39 points (95\% interval [$+0.29$, $+0.48$])
+and MLMP by 1.50 points ([$+1.29$, $+1.71$]) over their reference settings.
+Mean latencies change by less than 0.4 ms/image. The selected settings use
+4,413 MiB of peak allocated GPU memory for TRACE and 5,436 MiB for MLMP.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrlrrl}
+\toprule
+Method & $K$ & Updates & LR & Allocation & mIoU & ms/image & $\Delta$ [95\% interval] \\
+\midrule
+\tableinput{table_train_budget.tex}
+\bottomrule
+\end{tabular}
+\caption{COCO Object validation results after training-split calibration.
+The selected configurations were fixed before scoring these 5,000 images.
+The reference rows use each method's earlier learning rate. Differences
+are in mIoU points relative to the selected MLMP configuration.}
+\label{tab:train-budget}
+\end{table}
+
+We instrument the selected TRACE configuration on eight training
+episodes, dropping the first two for timing. CUDA events attribute
+19.84 ms/image to the diagnostic forward calls. The visual encoder
+accounts for 17.84 ms/image, with 2.00 ms/image in the remaining forward
+operations.
+
+\subsection{Fixed diagnostic group budget}
+\label{app:group-budget}
+Each diagnostic group within an input patch uses one weak view and one
+context-perturbed view. Each frozen candidate belongs to one group. Both
+views preserve the union of its candidate masks, and each score is read
+on its individual mask. Sharing saves visual encoding and leaves more
+of the context unedited.
+
+With a cap of $G$ groups per patch, we order candidates by decreasing area,
+keep confidence order for ties, and put the first $G$ in separate groups. When
+fewer than $G$ candidates exist, each gets its own group. For each
+remaining candidate, we choose the group minimizing the sum of its
+current protected area fraction and its interference with that candidate.
+Interference sums over group members. Each pair contributes the average
+of the fractions of each mask covered by the other's two-step dilation,
+plus 0.25 if the pair has the same canonical class. We use the same packed
+loss and the same selected candidates for every assignment of views.
+
+On the 560-image training cohort from Appendix~\ref{app:train-budget},
+we evaluate eight configurations of fixed groups at $K=12$.
+At learning rate 0.006, one group uses 8 or 9 updates, two groups use
+7 or 8, and three groups use 6 or 7. The two additional configurations
+use two groups and 8 updates at rates 0.0045 and 0.009.
+The no-probe confidence control uses rate 0.006 with 9--12 updates,
+and rates 0.0045 or 0.009 with 10 or 11 updates. At the 41.05 ms/image
+training cap, selection gives two groups with eight updates and rate
+0.009, and the confidence control uses eleven updates and rate 0.006.
+On validation we also run fixed groups with four updates, previous
+sharing with eight updates, and the no-probe control with eight updates.
+These three controls use rate 0.009. The calibrated MLMP reference uses
+the choice in Appendix~\ref{app:train-budget}.
+At the matched eight-update schedule, the fixed cap reduces the average
+probe count from 11.46 to 4.00 and the latency from 51.02 to 38.44 ms/image.
+The mIoU difference is $+0.24$ points (95\% interval [$-0.01$, $+0.48$]).
+The confidence control at the matched schedule outperforms the confidence
+configuration selected on training. After observing this ranking reversal,
+we also evaluate the fastest confidence configuration within 0.05 points of
+the best training mIoU under the cap. This setting uses ten updates at 0.009.
+On validation, grouped TRACE leads the selected confidence-only control
+by 0.63 points (95\% interval [$+0.37$, $+0.90$]) and uses 2.54 ms less per
+image. The difference against the faster confidence configuration is
+$+0.29$ points ([$-0.03$, $+0.60$]). Four updates with the same groups
+and learning rate reach 31.15 mIoU at 26.01 ms/image. Extending that
+schedule to eight updates adds 0.36 points ([$+0.16$, $+0.56$]).
+
+In a frozen-candidate audit on the training cohort, two groups preserve an
+additional 11.05\% of patch tokens per candidate on average because of the
+other masks in its group. The episode-level support rank correlation with
+separate probes falls from 0.852 under previous sharing to 0.639 under
+two groups (Table~\ref{tab:group-audit}).
+The confidence shortlist at $K=12$ retains 14.7\% of connected components
+and 29.5\% of their token area on this cohort. When we also run separate
+probes on confidence ranks 13--24, ranking the combined set by two-view
+support replaces an average of 5.81 of the original candidates per image.
+This audit measures the candidate rankings before any update.
+
+On COCO-CD we keep the original $K=4$ and update schedule, and transfer
+the two-group cap without retuning. In the packed implementation, using
+two groups reduces latency from 32.93 to 26.23 ms/image relative to
+separate probes. The mIoU difference is $-0.24$ points (95\% interval
+[$-0.68$, $+0.17$]). Against initial confidence at the same schedule, the
+two-group score adds 8.01 points (95\% interval [$+5.27$, $+10.66$],
+Table~\ref{tab:group-transfer}).
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrl}
+\toprule
+Method & Updates & LR & Probes/image & mIoU & ms/image & $\Delta$ [95\% interval] \\
+\midrule
+\tableinput{table_group_budget.tex}
+\bottomrule
+\end{tabular}
+\caption{COCO Object validation on 5,000 images. Both selected group and
+confidence settings use the training-split latency cap. The confidence
+rows use the same candidate selection and objective as the group rows,
+with initial confidence as the candidate weight. All differences use
+calibrated MLMP as the reference.}
+\label{tab:group-budget}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Assignment & Probes/image & Extra protection (\%) & Spearman $\rho$ & Weight $L_1$ \\
+\midrule
+\tableinput{table_group_audit.tex}
+\bottomrule
+\end{tabular}
+\caption{Frozen-candidate audit on 40 training episodes. Extra protection
+averages the percentage of patch tokens preserved for other candidates in
+the same group. Scores and episode-normalized weights are compared with
+separate probes on identical masks. Values are averaged across episodes.}
+\label{tab:group-audit}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Assignment & Probes/image & mIoU & ms/image & $\Delta$ [95\% interval] \\
+\midrule
+\tableinput{table_group_transfer.tex}
+\bottomrule
+\end{tabular}
+\caption{Transfer of the group cap selected on COCO train2017 to the 500
+COCO-CD images. The packed variants use the same masks, $K=4$, batch
+size 28, and five updates at learning rate 0.0086. The mIoU differences
+use separate probes as the reference.}
+\label{tab:group-transfer}
+\end{table}
+
+\FloatBarrier
+\subsection{Tight latency budget and candidate coverage}
+\label{app:tight-budget}
+We set a second latency cap to 70\% of native MLMP's mean latency on the
+560-image training cohort, which gives 27.37 ms/image. On the same episodes,
+we start with eight configurations each for MLMP,
+initial-confidence weighting, and grouped TRACE. MLMP and the confidence
+control use five or six updates. The learning rates are 0.002, 0.004,
+0.006 and 0.009 for MLMP and 0.004, 0.006, 0.009 and 0.014 for the
+confidence control. The TRACE grid covers two groups with four updates at
+0.006, 0.009 or 0.014, and one group with five updates at 0.009 or 0.014.
+The remaining three TRACE configurations use two groups, four updates,
+rate 0.009, and a 24-candidate probe pool. They fit all candidates in
+that pool, up to 12 with the highest scores, or up to 12 of the largest.
+Five-update MLMP improves at the upper learning-rate boundary in training.
+Before validation we add two higher-rate points per method. MLMP uses
+0.014 and the confidence control uses 0.020 at both update counts.
+TRACE uses 0.020 for the two-group four-update and one-group five-update
+settings with a 12-candidate pool.
+
+We select the highest training mIoU under the cap for each method and
+evaluate the frozen choices on all 5,000 validation images. Selection
+gives six updates at 0.014 for MLMP and five at 0.020 for confidence.
+Grouped TRACE uses two groups, four updates at 0.009, and the 12 largest
+candidates in the 24-candidate probe pool.
+Against the 12-candidate reference at the same schedule, this choice
+raises mIoU by 0.62 points (95\% interval [$+0.44$, $+0.80$]) and adds
+0.21 ms/image. The selected masks cover 49.6\% of tokens, up from 30.1\%,
+and 5.33 of the selected masks per image lie outside the original
+confidence shortlist.
+Fitting all 24 reaches 31.80 mIoU at 26.33 ms/image. Compared with that
+setting, the area shortlist changes mIoU by $-0.03$ points (95\% interval
+[$-0.14$, $+0.08$]) and saves 0.36 ms/image.
+
+We split the effect of widening the probe pool from the effect of changing
+which candidate receives supervision. At the four-update, two-group
+schedule, we compare fitting the first 12 candidates by initial
+confidence after probing 12 or 24. Within the same 24-candidate probe
+pool, we also fit the top 12 by two-view score, with weights set either
+to the two-view score or to initial confidence. The first comparison
+changes the content protected by the probes. The latter two comparisons
+isolate the shortlist and the weighting, respectively. We also compare
+the two weights with all 24 masks and with the area shortlist. We record
+the full mask identity before optimization to verify the matched controls.
+
+Widening the probe pool while fitting the same confidence shortlist
+changes COCO Object mIoU by $+0.05$ points (95\% interval [$-0.10$, $+0.19$]).
+With that wider pool fixed, the area shortlist adds 0.57 points
+([$+0.42$, $+0.72$]) over the confidence shortlist. Fitting the full pool
+adds 0.60 points ([$+0.44$, $+0.75$]).
+The two-view shortlist adds 0.48 points over the confidence shortlist
+([$+0.31$, $+0.64$]). Its difference relative to the area shortlist is
+$-0.09$ points ([$-0.22$, $+0.03$]).
+On the same two-view shortlist, two-view weights change mIoU by $-0.15$
+points relative to confidence weights ([$-0.30$, $+0.01$]). When fitting
+all 24 masks, two-view weighting adds 0.30 points over initial confidence
+([$+0.11$, $+0.49$]).
+
+We repeat the same shortlist comparisons without tuning on COCO-CD and
+ADE20K. We double each dataset's reference probe pool in the shortlist
+comparisons and retain the original shortlist size. Both pool sizes use
+two groups. COCO-CD uses
+$K=4$, five updates and learning rate 0.0086. ADE20K uses $K=8$, ten
+updates and learning rate 0.001.
+
+We also transfer the area shortlist selected on COCO Object using these
+same fixed schedules.
+On COCO-CD, with the doubled pool fixed, the two-view shortlist lowers
+mIoU by 1.52 points relative to the confidence shortlist (95\% interval
+[$-2.47$, $-0.65$]). Fitting the entire pool lowers it by 1.01 points
+([$-1.67$, $-0.44$]), and the area shortlist lowers it by 0.68 points
+([$-1.31$, $-0.08$]). These changes differ from the gains on COCO Object
+(Table~\ref{tab:coverage-controls}).
+On ADE20K, the two-view shortlist changes mIoU by $+0.06$ points compared
+with the confidence shortlist (95\% interval [$-0.05$, $+0.19$]). Switching
+from confidence weights to two-view weights on those same masks reduces
+mIoU by 0.15 points ([$-0.28$, $-0.05$]). The area shortlist is 0.15 points
+above the confidence shortlist with the same wider pool ([$+0.04$, $+0.27$])
+and 0.10 points above the 8-candidate reference ([$-0.03$, $+0.24$]).
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & Updates & LR & Groups & Pool cap & mIoU & ms/image & Tokens (\%) \\
+\midrule
+\tableinput{table_tight_budget.tex}
+\bottomrule
+\end{tabular}
+\caption{COCO Object validation after selection at a 27.37 ms/image training
+cap. The confidence control uses initial confidence without diagnostic
+views. Tokens gives the percentage of available patch tokens covered by
+the candidates chosen for the regional objective.}
+\label{tab:tight-budget}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Larger pool & Score shortlist & Score weight & Full pool & Area shortlist \\
+\midrule
+\tableinput{table_coverage_controls.tex}
+\bottomrule
+\end{tabular}}
+\caption{Paired mIoU differences in points with 95\% intervals. Pool size
+doubles at the same confidence shortlist. Within the doubled pool, the
+shortlist comparison switches from confidence to two-view score. The
+weighting comparison switches from confidence to two-view score on the
+same two-view shortlist. The final two columns compare fitting the whole
+pool or the area shortlist with the confidence shortlist after probing
+the same pool.}
+\label{tab:coverage-controls}
+\end{table}
+
+\subsection{Selective protection and score refresh}
+\label{app:selective-probes}
+We test whether one pair of views can weight a fixed set of fitted
+regions. Within each input patch, selective protection takes the largest
+fitted component of each predicted canonical class in descending area
+order, then fills remaining slots by area. It protects
+$\lceil n/3\rceil$ of the $n$ fitted regions in the patch. The selected
+regions share one pair of views. For an unprobed region $r$ in class $c$,
+we use $p_r\sum_{j\in S_c}q_j/\sum_{j\in S_c}p_j$, where $p_j$ is
+initial confidence, $q_j$ is the measured two-view score, and $S_c$
+contains the probed regions of class $c$ in the episode. For classes
+absent from the probes, the ratio is computed across all probed classes.
+Probed regions use their measured scores.
+
+The controls fit the same masks. One protects the union of those masks
+in a single pair. Another partitions them into two groups and protects
+each group in its own pair. The confidence control skips the diagnostic
+passes. On COCO Object, the fitted set is the 12 largest of the top 24
+confidence candidates. We select the sparse variant on the 560 labeled
+training images under the same latency cap, using four or five updates
+and rates in $\{0.006, 0.009, 0.014, 0.020\}$. On COCO-CD we use the
+original four-candidate shortlist and keep its five updates and 0.0086
+rate. We report the 332 images reserved for evaluation after the COCO-CD
+MLMP selection.
+On COCO Object we also select a shorter MLMP operating point, using
+the sparse variant's measured calibration time as the cap. The MLMP
+grid extends the earlier trials with five-update runs at rates of
+0.020 and 0.028.
+
+On COCO-CD we also repeat the same single-pair probe after the second
+update. The remaining three updates use the recomputed weights. This
+compares one initial pass against one initial pass plus a refresh. Both
+runs use the same masks and learning rate throughout and reach the
+same optimizer state at the refresh point. An initial two-group run
+uses the same number of diagnostic inputs.
+
+On COCO Object, selective protection directly probes 33.3\% of fitted
+regions and covers 75.5\% of their patch tokens. At the selected
+schedule, the selective and full unions both use one pair of views per
+image. The selective-minus-full difference is $-0.03$ mIoU points
+(95\% interval [$-0.27$, $+0.21$]) and $-0.06$ ms/image
+([$-0.13$, $+0.02$]).
+Relative to confidence on the same masks and schedule, their mIoU
+differences are $-0.09$ ([$-0.34$, $+0.17$]) and $-0.06$ points
+([$-0.33$, $+0.21$]), respectively.
+With the same masks and schedule, splitting the full union into two
+groups adds 0.35 points ([$+0.10$, $+0.60$]) and 4.86 ms/image.
+The two-group variant reaches 32.74 mIoU at 27.33 ms/image.
+The one-pair-time calibration chooses MLMP with five updates at 0.014.
+It takes 22.22 ms/image on the training cohort and 23.54 on validation.
+Against this MLMP point, the confidence control changes mIoU by
+$-0.07$ points ([$-0.52$, $+0.35$]) and takes 3.16 ms/image less.
+
+On COCO-CD, the selective pair directly probes half of the fitted
+regions, which contain 97.4\% of the fitted patch tokens. It improves
+mIoU over initial confidence by 5.81 points (95\% interval
+[$+2.83$, $+8.70$]). Protecting all fitted regions in one pair improves
+over confidence by 6.35 points ([$+3.02$, $+9.43$]). The one-pair
+union reduces time from 26.53 to 22.89 ms/image relative to two groups,
+with a 1.43-point mIoU loss (difference interval [$-2.69$, $-0.22$]).
+The one-pair union and selective variants are respectively 1.08 and
+1.62 points below the budget-selected MLMP at similar latency.
+Repeating the selective probe after two updates adds 0.31 points
+([$+0.08$, $+0.54$]) and 4.45 ms/image. Refreshing the full union
+adds 0.12 points ([$-0.20$, $+0.43$]) and 4.48 ms/image. With four
+diagnostic inputs per image, both refresh variants trail the initial
+two-group probe by 1.66 and 1.31 points, respectively. Their difference
+intervals are [$-2.63$, $-0.57$] and [$-2.55$, $-0.12$].
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Dataset & Adaptation weights & Updates & LR & Views & mIoU & ms/image \\
+\midrule
+\tableinput{table_selective_coco_object.tex}
+\midrule
+\tableinput{table_selective_coco_cd.tex}
+\bottomrule
+\end{tabular}
+\caption{Selective protection and refresh with matched fitted masks.
+COCO Object uses 5,000 validation images and COCO-CD uses 332 reserved
+test images. Views counts diagnostic encoder inputs per image.
+The larger probe pool on COCO Object also protects candidates outside
+the fitted shortlist.}
+\label{tab:selective-probes}
+\end{table}
+
+\subsection{Class totals under candidate expansion}
+\label{app:class-mass-coverage}
+We fix the doubled candidate pool, its two diagnostic groups, and the
+update schedule from Appendix~\ref{app:tight-budget}. For a shortlist
+$S$, let $W_c(S)=\sum_{r\in S:c(r)=c}q_r$ be the total two-view weight on
+canonical class $c$. We measure the change in normalized class totals
+from the confidence shortlist $S_0$ using total variation. We also measure
+the sum of squared class shares, which increases as the objective
+concentrates on fewer classes.
+
+We adjust the class totals of the entire pool $P$ to those of $S_0$. A
+mask of class $c$ keeps the fraction $q_r/W_c(P)$ of its class total and
+receives weight $W_c(S_0)q_r/W_c(P)$. Classes absent from $S_0$ receive
+zero weight. This control uses the same probed masks and changes how
+weight is divided across classes. A separate area shortlist preserves
+the number of candidates per canonical class within each image. It
+selects the largest available components for each original class quota.
+We evaluate that shortlist with its own class totals and with the
+reference totals. At the reference totals, we compare initial confidence
+with two-view scores for allocating the weight within each class.
+If every retained score in a class falls below the numerical cutoff, we
+divide that class's reference total equally among its retained masks.
+
+On COCO-CD, the full pool raises the mean background weight share from
+43.8\% to 44.9\%, and the area shortlist raises it to 50.5\%. Restoring
+all reference class totals on the full pool recovers 0.65 mIoU points
+(95\% interval [$+0.02$, $+1.30$]) of the 1.01-point loss from expansion.
+The resulting mIoU is 0.37 points below the confidence shortlist
+([$-0.86$, $+0.05$]). The area shortlist with both class quotas and
+reference totals gains 0.28 points over the confidence shortlist
+([$+0.00$, $+0.55$]). On those same quota masks and class totals,
+two-view allocation within classes adds 1.61 points over confidence
+allocation ([$+0.90$, $+2.31$]). The corresponding worst-group
+foreground IoU difference is $+0.86$ points ([$-0.01$, $+1.73$]).
+
+On COCO Object, restoring the reference totals decreases full-pool mIoU
+by 0.33 points (95\% interval [$-0.45$, $-0.22$]). Even with those totals
+fixed, the full pool improves over the confidence shortlist by 0.26
+points ([$+0.15$, $+0.38$]). Thus the observed full-pool gain includes
+both wider coverage within the original classes and a change in class
+allocation.
+Keeping the original per-image class quotas and choosing larger regions
+raises mIoU by 0.34 points over the confidence shortlist
+([$+0.24$, $+0.46$]) before matching the class totals and by 0.26 points
+([$+0.15$, $+0.36$]) after matching. The zero-score fallback occurs in one
+class in one episode of the matched quota run.
+With identical quota masks and reference totals, allocating weight by
+two-view score instead of initial confidence adds 0.26 points
+([$+0.15$, $+0.38$]).
+
+On ADE20K, the matched quota is 0.05 points above the confidence
+shortlist (95\% interval [$-0.005$, $+0.096$]). At identical quota masks
+and class totals the two-view allocation differs from confidence
+allocation by 0.01 points ([$-0.05$, $+0.07$]).
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Total variation from confidence} & \multicolumn{4}{c}{Squared class shares (sum)} \\
+Dataset & Full & Area & Two-view & Confidence & Full & Area & Two-view \\
+\midrule
+\tableinput{table_class_mass_profiles.tex}
+\bottomrule
+\end{tabular}
+\caption{Class weights from two-view scores in the same doubled probe
+pool. Values are means across episodes. The area, two-view, and
+confidence shortlists use the same candidate cap.}
+\label{tab:class-mass-profiles}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Match full pool & Matched full vs. ref. & Match quota & Matched quota vs. ref. & Within-class score \\
+\midrule
+\tableinput{table_class_mass_controls.tex}
+\bottomrule
+\end{tabular}}
+\caption{Paired mIoU differences with 95\% intervals. Matching sets the
+class totals to those of the confidence shortlist. The full-pool and
+quota matching columns compare the same masks before and after matching.
+The within-class contrast compares two-view and confidence weights on
+the same quota shortlist at fixed class totals.}
+\label{tab:class-mass-controls}
+\end{table}
+
+\paragraph{Short-budget comparison on COCO-CD.}
+The six-update MLMP setting selected on COCO Object reaches 59.44 mIoU
+at 23.84 ms/image when transferred to all 500 COCO-CD images. We also
+give MLMP a COCO-CD-specific calibration at the same 27.37 ms/image cap.
+We draw six of the seventeen full 28-image episodes using a fixed seed
+of 315021. The grid crosses five, six, and seven updates with learning
+rates 0.0005, 0.001, 0.002, 0.004, and 0.008. We select by mIoU under
+the cap on the resulting 168 images and evaluate on the other 332.
+The TRACE comparator uses the previously specified area quotas and
+reference class totals. It uses the same 28-image episode boundaries.
+The selected MLMP schedule uses six updates at 0.004. On the 332-image
+evaluation split, it reaches 73.95 mIoU at 23.51 ms/image. Quota TRACE
+reaches 74.47 mIoU at 26.55 ms/image. The mIoU difference is $+0.52$
+points (95\% interval [$-0.55$, $+1.54$]). The worst-group foreground IoU
+difference is $+1.88$ points ([$+0.02$, $+3.72$]). The native ten-update
+MLMP schedule reaches 70.52 mIoU at 35.99 ms/image on the same images.
+
+\FloatBarrier
+\subsection{Matched weighting on Waterbirds-Seg}
+\label{app:waterbirds-score}
+We use the 2,568 held-out images at batch sizes 2 and 16, with $K=7$,
+four updates, and a learning rate of 0.003. We keep the original
+per-candidate probes for the two-view arm. Both arms use the same masks
+and regional objective. We compare pooled mIoU and worst-group
+foreground IoU. Within each batch size, intervals resample paired
+episodes. For the difference in weighting effects across batch sizes,
+we resample common image blocks formed by the 16-image runs, pooling
+the corresponding 2-image episodes within each block.
+
+At sixteen images per episode, switching to two-view weights improves
+the foreground IoU of groups 0, 1, 2, and 3 by 11.47, 17.42, 0.77, and
+5.84 points. Their respective 95\% intervals are [$+9.40$, $+13.88$],
+[$+14.65$, $+20.24$], [$-2.69$, $+4.13$], and [$+4.42$, $+7.17$].
+The corresponding differences relative to MLMP are $-1.91$, $-3.25$,
+$+8.45$, and $+4.19$ points. Groups 0 and 1 lose foreground IoU under
+this comparison, while the minimum across all four groups increases.
+At two images per episode, two-view weighting improves over confidence
+by 6.51 mIoU points (95\% interval [$+5.80$, $+7.24$]) and 2.90
+worst-group foreground IoU points ([$+2.08$, $+3.71$]). The mIoU gain
+over confidence is 2.53 points larger at sixteen images per episode
+([$+1.62$, $+3.42$]) in the common-block comparison. Against MLMP,
+the two-image setting has a $-2.64$-point mIoU difference
+([$-3.51$, $-1.80$]) and a $+1.39$-point worst-group foreground IoU
+difference ([$+0.08$, $+2.79$]).
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{rrrrl}
+\toprule
+Batch size & Two-view & Confidence & MLMP & Two-view minus confidence [95\% interval] \\
+\midrule
+\tableinput{table_waterbirds_score.tex}
+\bottomrule
+\end{tabular}
+\caption{Waterbirds-Seg mIoU for matched region weighting. The MLMP
+column uses the corresponding episode order and its native objective.}
+\label{tab:waterbirds-score}
+\end{table}
+
+For the sixteen-image setting, we cross the score determining each
+class's total weight with the score determining the division of weight
+among regions of that class. All four combinations use the same
+candidate masks and update schedule.
+With confidence weights within classes, switching the class totals to
+two-view scores adds 8.75 mIoU points (95\% interval [$+7.46$, $+9.98$]).
+At those fixed two-view class totals, switching the within-class weights
+adds 0.29 points ([$+0.02$, $+0.55$]). At confidence class totals, the
+within-class switch adds 2.36 points ([$+2.01$, $+2.74$]). The interaction
+between the two switches is $-2.07$ points ([$-2.48$, $-1.68$]).
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+& \multicolumn{2}{c}{Within-class score} \\
+Class total source & Initial confidence & Two-view score \\
+\midrule
+\tableinput{table_waterbirds_score_factorial.tex}
+\bottomrule
+\end{tabular}
+\caption{Waterbirds-Seg mIoU at sixteen images per episode. The off-diagonal
+entries combine one source of class totals with the other within-class score.}
+\label{tab:waterbirds-score-factorial}
+\end{table}
+
+\FloatBarrier
+\subsection{Matched score transfer on ViT-B/16}
+\label{app:b16-score}
+On Waterbirds-Seg we select hyperparameters on 288 images from the
+official validation split, drawing 72 from each group with seed 20261202.
+We select each of two-view weighting, initial-confidence weighting,
+and MLMP independently by pooled mIoU. Both regional weighting arms
+use $K=7$ and cross four or eight updates with learning rates 0.0015,
+0.003, 0.006, and 0.012. MLMP crosses six or ten updates with rates 0.001,
+0.002, 0.004, and 0.008. All arms use batch size 16.
+
+On the 2,568 test images, we run each regional weighting arm at both
+selected regional schedules and at the original four-update schedule
+with learning rate 0.003. We also evaluate frozen inference, the selected
+MLMP setting, and its native ten-update setting. The class allocation
+factorial uses the selected two-view schedule. The original regional
+schedule gives a cross-backbone contrast on identical image episodes,
+using a shared episode bootstrap across the four arms.
+We also select by worst-group foreground IoU on validation, using the
+same eight points per method, and evaluate those choices on the same
+test images.
+
+At the original regional schedule on ViT-B/16, two-view weighting
+reaches 54.43 mIoU and confidence weighting reaches 47.83. The difference
+is $+6.60$ points (95\% interval [$+5.06$, $+8.20$]). Worst-group
+foreground IoU increases by 4.79 points ([$+0.02$, $+8.16$]). The mIoU
+gain is 2.45 points smaller than under ViT-L/14 on the same episodes
+(B/16 minus L/14 difference interval [$-4.38$, $-0.54$]).
+At the selected two-view schedule, the matched weighting gain is 7.42
+points ([$+5.66$, $+9.23$]). The gain after selecting each weighting arm
+separately is 6.66 points ([$+5.11$, $+8.28$]).
+With the candidate masks fixed, moving from confidence to two-view
+weights within each class adds 1.04 points at fixed two-view class totals
+([$+0.75$, $+1.34$]) and 2.23 points at fixed confidence class totals
+([$+1.67$, $+2.79$]).
+
+Worst-group validation selection gives the same four-update schedule
+at 0.0015 to both regional weighting arms. At that schedule, two-view
+weighting increases worst-group foreground IoU by 3.69 points
+([$+2.47$, $+5.06$]) over confidence. Against the MLMP setting selected
+by worst-group IoU, the differences are $+2.65$ points for worst-group
+IoU ([$+1.43$, $+3.85$]) and $+0.17$ points for mIoU
+([$-0.47$, $+0.82$]).
+
+On COCO-CD we use the previous 256-image ViT-B/16 evaluation subset and
+keep the selected TRACE schedule of five updates at 0.0086. On ADE20K
+we use the full validation split and the fixed ten-update schedule at
+0.001. Both use batch size four. On each dataset, we run the confidence
+weighting and both class allocation controls at the same TRACE schedule.
+Candidate mask hashes are checked before the weight comparisons.
+
+On COCO-CD, the same-mask two-view gain is 6.21 points (95\% interval
+[$+4.11$, $+8.74$]). At fixed two-view class totals, the within-class
+contrast is $+1.41$ points ([$+0.37$, $+2.66$]). The contrast at fixed
+confidence class totals is $+3.59$ points ([$+2.10$, $+5.26$]). The full
+two-view score remains 1.21 points below the selected MLMP setting
+on this subset ([$-2.13$, $-0.20$]).
+On ADE20K, the same-mask two-view gain is 0.44 points
+([$+0.25$, $+0.59$]). The within-class contrast at fixed two-view class
+totals is $+0.06$ points ([$-0.04$, $+0.15$]). At fixed confidence class
+totals it is $+0.14$ points ([$+0.01$, $+0.24$]). The difference against
+MLMP is $+0.24$ points ([$-0.09$, $+0.51$]).
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Updates & LR & mIoU & Worst group & ms/image \\
+\midrule
+\tableinput{table_backbone_score_waterbirds.tex}
+\bottomrule
+\end{tabular}
+\caption{ViT-B/16 results on all 2,568 Waterbirds-Seg test images. Worst
+group denotes the minimum foreground IoU across the four groups.
+Selection uses the indicated metric on the validation subset.}
+\label{tab:backbone-score-waterbirds}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Dataset & Two-view vs. confidence & Within class at fixed totals & Two-view vs. MLMP \\
+\midrule
+\tableinput{table_backbone_score_contrasts.tex}
+\bottomrule
+\end{tabular}
+\caption{ViT-B/16 paired mIoU differences in points with 95\% intervals.
+Both weight contrasts use the same candidate masks and update schedule,
+which is the two-view-selected schedule on Waterbirds-Seg. The within-class
+contrast fixes the class totals at their two-view values.}
+\label{tab:backbone-score-contrast}
+\end{table}
+
+\FloatBarrier
+\begingroup
+\setlength{\bibsep}{4pt plus 1pt minus 1pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}

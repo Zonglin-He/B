@@ -1,0 +1,2983 @@
+{
+  "protocol": {
+    "dataset": "COCO train2017",
+    "backbone": "ViT-L/14",
+    "batch_size": 14,
+    "images": 560,
+    "trace_max_regions": 12,
+    "manifest_sha256": "be72968a2acb2c1d60f89035360412775fccbf6bbf683d6741719e052cff47ea"
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1665178138461776,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.18028861971745438
+        },
+        "legacy": {
+          "probes_per_image": 10.714285714285714,
+          "extra_protected_fraction": 0.022181919642857144,
+          "q_mean": 0.21057466854238197,
+          "rank_rho": 0.8945439636365478,
+          "score_mae": 0.07039871550018531,
+          "weight_l1": 0.4532357212459013,
+          "rank_rho_confidence": -0.1441655994857285
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.23146856398809523,
+          "q_mean": 0.36462714798682694,
+          "rank_rho": 0.534447588339804,
+          "score_mae": 0.2513221722172338,
+          "weight_l1": 1.008182694832597,
+          "rank_rho_confidence": 0.027621848441747116
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.10060918898809523,
+          "q_mean": 0.28875044902653557,
+          "rank_rho": 0.693585778569657,
+          "score_mae": 0.16973734524832715,
+          "weight_l1": 0.870891974356558,
+          "rank_rho_confidence": -0.021826170144917268
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.04541015625,
+          "q_mean": 0.23573646716471122,
+          "rank_rho": 0.756103178258867,
+          "score_mae": 0.12324405273953205,
+          "weight_l1": 0.7048846576332117,
+          "rank_rho_confidence": -0.05816937553464501
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9009966723753481,
+          "rank_rho": -0.18028861971745438,
+          "score_mae": 0.7354668221914314,
+          "weight_l1": 1.312311710561438,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 83.57142857142857,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.928571428571429,
+          "candidate_fraction": 0.14358974358974358,
+          "token_fraction": 0.2525111607142857
+        }
+      }
+    },
+    {
+      "episode": 1,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1592782171827523,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.034194501951296065
+        },
+        "legacy": {
+          "probes_per_image": 11.571428571428571,
+          "extra_protected_fraction": 0.016206287202380952,
+          "q_mean": 0.18544585259339133,
+          "rank_rho": 0.8047742216328123,
+          "score_mae": 0.07023871452659566,
+          "weight_l1": 0.4728566181070064,
+          "rank_rho_confidence": 0.02588314495269816
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.4012974330357143,
+          "q_mean": 0.38590420020116506,
+          "rank_rho": 0.42716679911521005,
+          "score_mae": 0.2744778395266599,
+          "weight_l1": 1.087871503844109,
+          "rank_rho_confidence": 0.15347158599116226
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.15506417410714285,
+          "q_mean": 0.2584786502872958,
+          "rank_rho": 0.6372968349016254,
+          "score_mae": 0.14811260156779193,
+          "weight_l1": 0.7978634323907796,
+          "rank_rho_confidence": 0.1463801053851722
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.0634765625,
+          "q_mean": 0.23213444026272909,
+          "rank_rho": 0.6800304716011765,
+          "score_mae": 0.11554148791485035,
+          "weight_l1": 0.6881553949702168,
+          "rank_rho_confidence": 0.08892190260223427
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8959045757145538,
+          "rank_rho": -0.034194501951296065,
+          "score_mae": 0.7392471355191164,
+          "weight_l1": 1.371852408639707,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 79.64285714285714,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 11.857142857142858,
+          "q_rank_replacements_per_image": 5.142857142857143,
+          "candidate_fraction": 0.15067264573991032,
+          "token_fraction": 0.43777901785714285
+        }
+      }
+    },
+    {
+      "episode": 2,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1627058205918086,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.08638350078173837
+        },
+        "legacy": {
+          "probes_per_image": 12.857142857142858,
+          "extra_protected_fraction": 0.02513485863095238,
+          "q_mean": 0.17867771760032794,
+          "rank_rho": 0.8466094016531605,
+          "score_mae": 0.03242669449400609,
+          "weight_l1": 0.25057858952219125,
+          "rank_rho_confidence": -0.08981788524678054
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.2634393601190476,
+          "q_mean": 0.3364809030128007,
+          "rank_rho": 0.43141611957825693,
+          "score_mae": 0.24038800081455855,
+          "weight_l1": 1.0586429304597371,
+          "rank_rho_confidence": -0.12542463177491475
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.10893322172619048,
+          "q_mean": 0.248367688399617,
+          "rank_rho": 0.6671483744261267,
+          "score_mae": 0.13221937144197468,
+          "weight_l1": 0.7587998158892992,
+          "rank_rho_confidence": -0.18428750125756066
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.05871000744047619,
+          "q_mean": 0.20946179168174886,
+          "rank_rho": 0.7287141692945472,
+          "score_mae": 0.09398444333804712,
+          "weight_l1": 0.5894373089831267,
+          "rank_rho_confidence": -0.18149216032783402
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9025689698817267,
+          "rank_rho": -0.08638350078173837,
+          "score_mae": 0.7456497981282999,
+          "weight_l1": 1.3787928079690217,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 83.64285714285714,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.5,
+          "candidate_fraction": 0.14346712211784798,
+          "token_fraction": 0.28738839285714285
+        }
+      }
+    },
+    {
+      "episode": 3,
+      "candidates": 166,
+      "audit": {
+        "separate": {
+          "probes_per_image": 23.714285714285715,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1573578248811279,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": 0.10660256704553656
+        },
+        "legacy": {
+          "probes_per_image": 12.428571428571429,
+          "extra_protected_fraction": 0.023931664156626505,
+          "q_mean": 0.17279504516870198,
+          "rank_rho": 0.8574627306176258,
+          "score_mae": 0.05509979013834496,
+          "weight_l1": 0.3813607118135401,
+          "rank_rho_confidence": 0.13242780594342532
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.28925075301204817,
+          "q_mean": 0.33641890197367813,
+          "rank_rho": 0.444920017577113,
+          "score_mae": 0.23435477497186874,
+          "weight_l1": 1.0643840898391033,
+          "rank_rho_confidence": 0.16631490578536248
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.10713949548192771,
+          "q_mean": 0.258674259767521,
+          "rank_rho": 0.5164614910376399,
+          "score_mae": 0.16398941382188129,
+          "weight_l1": 0.9265984219476613,
+          "rank_rho_confidence": 0.23306596008421274
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.054875753012048195,
+          "q_mean": 0.2265694411865399,
+          "rank_rho": 0.6306209049589758,
+          "score_mae": 0.1145246024652261,
+          "weight_l1": 0.7356606300582123,
+          "rank_rho_confidence": 0.23165192069311544
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8910435287011826,
+          "rank_rho": 0.10660256704553656,
+          "score_mae": 0.7336857038200548,
+          "weight_l1": 1.3583430477152534,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 69.14285714285714,
+          "selected_per_image": 11.857142857142858,
+          "comparison_band_per_image": 11.142857142857142,
+          "q_rank_replacements_per_image": 5.785714285714286,
+          "candidate_fraction": 0.17148760330578514,
+          "token_fraction": 0.3247767857142857
+        }
+      }
+    },
+    {
+      "episode": 4,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.21976023892846583,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.04042042710858925
+        },
+        "legacy": {
+          "probes_per_image": 14.0,
+          "extra_protected_fraction": 0.024018787202380952,
+          "q_mean": 0.2584597454607523,
+          "rank_rho": 0.8694833494465002,
+          "score_mae": 0.05752312278102835,
+          "weight_l1": 0.30976727156054634,
+          "rank_rho_confidence": 0.05377326496626359
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.31894066220238093,
+          "q_mean": 0.408420036158988,
+          "rank_rho": 0.4161676646706588,
+          "score_mae": 0.24749957750151427,
+          "weight_l1": 0.8878291001244751,
+          "rank_rho_confidence": 0.21333664032880986
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.13137090773809523,
+          "q_mean": 0.3620983382320851,
+          "rank_rho": 0.5319901195073927,
+          "score_mae": 0.19191146335720757,
+          "weight_l1": 0.7682914473730336,
+          "rank_rho_confidence": 0.20177818496565622
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.07138206845238096,
+          "q_mean": 0.29517351502820877,
+          "rank_rho": 0.7763602127950356,
+          "score_mae": 0.11527193149450898,
+          "weight_l1": 0.5137847845089707,
+          "rank_rho_confidence": 0.06212511578702276
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8995901750932285,
+          "rank_rho": -0.04042042710858925,
+          "score_mae": 0.6829831067745207,
+          "weight_l1": 1.1772590966201448,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 78.71428571428571,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.071428571428571,
+          "candidate_fraction": 0.15245009074410162,
+          "token_fraction": 0.34793526785714285
+        }
+      }
+    },
+    {
+      "episode": 5,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.15479883054680452,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": 0.014765059905548163
+        },
+        "legacy": {
+          "probes_per_image": 11.857142857142858,
+          "extra_protected_fraction": 0.01439267113095238,
+          "q_mean": 0.19694133951019333,
+          "rank_rho": 0.8637737205217632,
+          "score_mae": 0.052553292098512984,
+          "weight_l1": 0.41461246688136155,
+          "rank_rho_confidence": 0.05825795577062275
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.16138857886904762,
+          "q_mean": 0.28840987248722333,
+          "rank_rho": 0.6049422709947815,
+          "score_mae": 0.17602129930943922,
+          "weight_l1": 0.9204924329263179,
+          "rank_rho_confidence": 0.17622152145413322
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.06847563244047619,
+          "q_mean": 0.23565629882797307,
+          "rank_rho": 0.725292441321921,
+          "score_mae": 0.1250094336582748,
+          "weight_l1": 0.7695782487397715,
+          "rank_rho_confidence": 0.12908418159454552
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.03431919642857143,
+          "q_mean": 0.2133148387638064,
+          "rank_rho": 0.7719742256821944,
+          "score_mae": 0.10504155158685655,
+          "weight_l1": 0.6516657777176408,
+          "rank_rho_confidence": 0.14452498215740964
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.888598193299327,
+          "rank_rho": 0.014765059905548163,
+          "score_mae": 0.7356568715912313,
+          "weight_l1": 1.4488284273863414,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 94.07142857142857,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.357142857142857,
+          "candidate_fraction": 0.1275626423690205,
+          "token_fraction": 0.17606026785714285
+        }
+      }
+    },
+    {
+      "episode": 6,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.21365569256454622,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.22192133062699626
+        },
+        "legacy": {
+          "probes_per_image": 12.571428571428571,
+          "extra_protected_fraction": 0.018438430059523808,
+          "q_mean": 0.2555529003495164,
+          "rank_rho": 0.8505069320361813,
+          "score_mae": 0.08112126364513893,
+          "weight_l1": 0.4204876159745186,
+          "rank_rho_confidence": -0.17979003953209394
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.33582124255952384,
+          "q_mean": 0.3545185567397269,
+          "rank_rho": 0.48185370594398697,
+          "score_mae": 0.22801058575191052,
+          "weight_l1": 0.8808007988430415,
+          "rank_rho_confidence": -0.341636254118981
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.13648623511904762,
+          "q_mean": 0.2797498471505507,
+          "rank_rho": 0.6333942427908342,
+          "score_mae": 0.1534662084215567,
+          "weight_l1": 0.6867759554722493,
+          "rank_rho_confidence": -0.2689878062978017
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.07459077380952381,
+          "q_mean": 0.2689369173626263,
+          "rank_rho": 0.6290057248141081,
+          "score_mae": 0.13451083551023127,
+          "weight_l1": 0.6389765800017241,
+          "rank_rho_confidence": -0.20964664078436535
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.911372982734162,
+          "rank_rho": -0.22192133062699626,
+          "score_mae": 0.7007231715896166,
+          "weight_l1": 1.2762300062845622,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 67.14285714285714,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 11.714285714285714,
+          "q_rank_replacements_per_image": 5.928571428571429,
+          "candidate_fraction": 0.17872340425531916,
+          "token_fraction": 0.36635044642857145
+        }
+      }
+    },
+    {
+      "episode": 7,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1655481337529663,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.27864305201937634
+        },
+        "legacy": {
+          "probes_per_image": 10.142857142857142,
+          "extra_protected_fraction": 0.024367559523809524,
+          "q_mean": 0.20022983111935438,
+          "rank_rho": 0.8251527376354647,
+          "score_mae": 0.08173736589565425,
+          "weight_l1": 0.5118986091825435,
+          "rank_rho_confidence": -0.1648807203850963
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.20717075892857142,
+          "q_mean": 0.3555187451443252,
+          "rank_rho": 0.47061160856646816,
+          "score_mae": 0.23304145840549365,
+          "weight_l1": 0.9610865455773251,
+          "rank_rho_confidence": 0.1582903508283518
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.08796037946428571,
+          "q_mean": 0.2619997884793517,
+          "rank_rho": 0.6205450468462906,
+          "score_mae": 0.1462250866506884,
+          "weight_l1": 0.8079674649325714,
+          "rank_rho_confidence": 0.004844073476040312
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.04531715029761905,
+          "q_mean": 0.24051748691666947,
+          "rank_rho": 0.6827612737331762,
+          "score_mae": 0.1319275077228486,
+          "weight_l1": 0.7638074371757723,
+          "rank_rho_confidence": -0.10882461619449184
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9007284807221115,
+          "rank_rho": -0.27864305201937634,
+          "score_mae": 0.7353831617071007,
+          "weight_l1": 1.3338569672574392,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 74.5,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.428571428571429,
+          "candidate_fraction": 0.1610738255033557,
+          "token_fraction": 0.22600446428571427
+        }
+      }
+    },
+    {
+      "episode": 8,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1365981496798763,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.11848998537160677
+        },
+        "legacy": {
+          "probes_per_image": 12.714285714285714,
+          "extra_protected_fraction": 0.013113839285714286,
+          "q_mean": 0.1577204594885895,
+          "rank_rho": 0.9363917979763213,
+          "score_mae": 0.033068483600229556,
+          "weight_l1": 0.319244194908,
+          "rank_rho_confidence": -0.08517622405231805
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.21919177827380953,
+          "q_mean": 0.2567026042795235,
+          "rank_rho": 0.5961424572663634,
+          "score_mae": 0.15458968690055006,
+          "weight_l1": 0.9331776402372608,
+          "rank_rho_confidence": 0.02868987300125025
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.09233165922619048,
+          "q_mean": 0.19986081119562119,
+          "rank_rho": 0.7444561426597355,
+          "score_mae": 0.11103928154809774,
+          "weight_l1": 0.7610996840368032,
+          "rank_rho_confidence": -0.026903083098384805
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.04871186755952381,
+          "q_mean": 0.18940549448498709,
+          "rank_rho": 0.8145458870931006,
+          "score_mae": 0.08303272490398782,
+          "weight_l1": 0.6372307065362832,
+          "rank_rho_confidence": -0.047519500306234544
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8889174965912887,
+          "rank_rho": -0.11848998537160677,
+          "score_mae": 0.7524581796938067,
+          "weight_l1": 1.4810764200677133,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 91.85714285714286,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.642857142857143,
+          "candidate_fraction": 0.13063763608087092,
+          "token_fraction": 0.23911830357142858
+        }
+      }
+    },
+    {
+      "episode": 9,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.24453815057408246,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": 0.1367248596635976
+        },
+        "legacy": {
+          "probes_per_image": 10.428571428571429,
+          "extra_protected_fraction": 0.028901599702380952,
+          "q_mean": 0.27629015196248685,
+          "rank_rho": 0.857360511436974,
+          "score_mae": 0.067667801309377,
+          "weight_l1": 0.29856251380453824,
+          "rank_rho_confidence": 0.16377726373120205
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.33045014880952384,
+          "q_mean": 0.4049998637639621,
+          "rank_rho": 0.5732963489757595,
+          "score_mae": 0.21833000584406884,
+          "weight_l1": 0.7595640126198004,
+          "rank_rho_confidence": 0.08695035963575809
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.11872209821428571,
+          "q_mean": 0.329867617842834,
+          "rank_rho": 0.6938059637276589,
+          "score_mae": 0.14578996899285043,
+          "weight_l1": 0.5731969321144965,
+          "rank_rho_confidence": 0.14593720420528344
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.053524925595238096,
+          "q_mean": 0.29220906090255494,
+          "rank_rho": 0.8419829824712369,
+          "score_mae": 0.08533639918945515,
+          "weight_l1": 0.34949182701086323,
+          "rank_rho_confidence": 0.16353683166211958
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8930504982191375,
+          "rank_rho": 0.1367248596635976,
+          "score_mae": 0.6500876248869776,
+          "weight_l1": 1.130968979293249,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 67.57142857142857,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 11.5,
+          "q_rank_replacements_per_image": 5.285714285714286,
+          "candidate_fraction": 0.17758985200845667,
+          "token_fraction": 0.36049107142857145
+        }
+      }
+    },
+    {
+      "episode": 10,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.18528937119292563,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.07535666289591128
+        },
+        "legacy": {
+          "probes_per_image": 12.142857142857142,
+          "extra_protected_fraction": 0.018461681547619048,
+          "q_mean": 0.22118021803957827,
+          "rank_rho": 0.8660742757932993,
+          "score_mae": 0.0635779373979685,
+          "weight_l1": 0.4169231610692774,
+          "rank_rho_confidence": -0.005881742554831161
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.23607235863095238,
+          "q_mean": 0.36466262173621,
+          "rank_rho": 0.5108498134753318,
+          "score_mae": 0.24362488704495727,
+          "weight_l1": 1.005890284487758,
+          "rank_rho_confidence": 0.10273055595660571
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.09416852678571429,
+          "q_mean": 0.2691742034207986,
+          "rank_rho": 0.6807289900334581,
+          "score_mae": 0.1507604125682602,
+          "weight_l1": 0.7612285101985607,
+          "rank_rho_confidence": -0.01888282323648679
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.048177083333333336,
+          "q_mean": 0.2526072910222129,
+          "rank_rho": 0.7304680579669066,
+          "score_mae": 0.11322635375494243,
+          "weight_l1": 0.626003733495432,
+          "rank_rho_confidence": 0.00883779905398899
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9205948269997742,
+          "rank_rho": -0.07535666289591128,
+          "score_mae": 0.7368093209083564,
+          "weight_l1": 1.3405228381235785,
+          "rank_rho_confidence": 0.9999999999999999
+        },
+        "coverage": {
+          "proposals_per_image": 86.0,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.571428571428571,
+          "candidate_fraction": 0.13953488372093023,
+          "token_fraction": 0.25753348214285715
+        }
+      }
+    },
+    {
+      "episode": 11,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1594178134855772,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.0772420146448686
+        },
+        "legacy": {
+          "probes_per_image": 12.428571428571429,
+          "extra_protected_fraction": 0.01878720238095238,
+          "q_mean": 0.17138992769262146,
+          "rank_rho": 0.9077576039805428,
+          "score_mae": 0.040317527402814836,
+          "weight_l1": 0.28318952940965997,
+          "rank_rho_confidence": -0.08204559733805211
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.34093656994047616,
+          "q_mean": 0.3192262890538979,
+          "rank_rho": 0.511472405991061,
+          "score_mae": 0.21093574674250307,
+          "weight_l1": 0.9946258789745976,
+          "rank_rho_confidence": -0.07393796975237595
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.12769717261904762,
+          "q_mean": 0.21940703271135617,
+          "rank_rho": 0.6964507164875661,
+          "score_mae": 0.10932124221406,
+          "weight_l1": 0.6368457567022315,
+          "rank_rho_confidence": -0.1680026472853324
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.0671968005952381,
+          "q_mean": 0.1785685094285309,
+          "rank_rho": 0.8040529254255648,
+          "score_mae": 0.06258812034302678,
+          "weight_l1": 0.4018862366213317,
+          "rank_rho_confidence": -0.1595546182917357
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8642752955081109,
+          "rank_rho": -0.0772420146448686,
+          "score_mae": 0.7076893902395511,
+          "weight_l1": 1.3376080795440628,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 79.0,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 11.5,
+          "q_rank_replacements_per_image": 5.642857142857143,
+          "candidate_fraction": 0.1518987341772152,
+          "token_fraction": 0.37193080357142855
+        }
+      }
+    },
+    {
+      "episode": 12,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.19741953268170456,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": 0.07143620921907146
+        },
+        "legacy": {
+          "probes_per_image": 13.0,
+          "extra_protected_fraction": 0.013718377976190476,
+          "q_mean": 0.221223426866831,
+          "rank_rho": 0.8457160067017278,
+          "score_mae": 0.07182413918375054,
+          "weight_l1": 0.3992292971065465,
+          "rank_rho_confidence": 0.055990337155584144
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.24042038690476192,
+          "q_mean": 0.4332436461653953,
+          "rank_rho": 0.3542576723138677,
+          "score_mae": 0.3203465322938281,
+          "weight_l1": 1.0330756502159038,
+          "rank_rho_confidence": 0.14706732798184768
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.10319010416666667,
+          "q_mean": 0.36164440600417624,
+          "rank_rho": 0.49736030896786326,
+          "score_mae": 0.23724320466079665,
+          "weight_l1": 0.9329746565974603,
+          "rank_rho_confidence": 0.18576932299984675
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.055408296130952384,
+          "q_mean": 0.3063428797491746,
+          "rank_rho": 0.6455120190725904,
+          "score_mae": 0.17613393200593186,
+          "weight_l1": 0.7725317466895198,
+          "rank_rho_confidence": 0.1585232906060285
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9386882565324066,
+          "rank_rho": 0.07143620921907146,
+          "score_mae": 0.7417084131236279,
+          "weight_l1": 1.2381382109960808,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 83.35714285714286,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.214285714285714,
+          "candidate_fraction": 0.14395886889460155,
+          "token_fraction": 0.2622767857142857
+        }
+      }
+    },
+    {
+      "episode": 13,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.21616835746148014,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.16225368367238474
+        },
+        "legacy": {
+          "probes_per_image": 11.571428571428571,
+          "extra_protected_fraction": 0.024786086309523808,
+          "q_mean": 0.2629856658302028,
+          "rank_rho": 0.7951974326916751,
+          "score_mae": 0.09619208573016043,
+          "weight_l1": 0.4780783358077901,
+          "rank_rho_confidence": -0.01701499789938298
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.29592168898809523,
+          "q_mean": 0.4203577457569781,
+          "rank_rho": 0.3964648893253224,
+          "score_mae": 0.2713751993735204,
+          "weight_l1": 0.9559307119366061,
+          "rank_rho_confidence": 0.08379690323495025
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.12544177827380953,
+          "q_mean": 0.35300336541182353,
+          "rank_rho": 0.5725674601768569,
+          "score_mae": 0.19097391182737605,
+          "weight_l1": 0.761535083785879,
+          "rank_rho_confidence": 0.137866279275768
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.0701264880952381,
+          "q_mean": 0.3321882013832032,
+          "rank_rho": 0.6563542399562667,
+          "score_mae": 0.15390507557805336,
+          "weight_l1": 0.663492659654558,
+          "rank_rho_confidence": 0.0878209768122251
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9188318083194369,
+          "rank_rho": -0.16225368367238474,
+          "score_mae": 0.7049034971963863,
+          "weight_l1": 1.2086744179607425,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 82.5,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.357142857142857,
+          "candidate_fraction": 0.14545454545454545,
+          "token_fraction": 0.3228236607142857
+        }
+      }
+    },
+    {
+      "episode": 14,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.15947100383360416,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.2024362095757766
+        },
+        "legacy": {
+          "probes_per_image": 12.714285714285714,
+          "extra_protected_fraction": 0.019926525297619048,
+          "q_mean": 0.1576536798005137,
+          "rank_rho": 0.886523655984734,
+          "score_mae": 0.03248360182735983,
+          "weight_l1": 0.20914236068050418,
+          "rank_rho_confidence": -0.16274720212997507
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.2445126488095238,
+          "q_mean": 0.3378178856466755,
+          "rank_rho": 0.4557427832416318,
+          "score_mae": 0.2252751256858167,
+          "weight_l1": 1.0220720149739357,
+          "rank_rho_confidence": 0.11742702253987379
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.1043061755952381,
+          "q_mean": 0.23523435661602463,
+          "rank_rho": 0.5804435085872213,
+          "score_mae": 0.1295826562525964,
+          "weight_l1": 0.7490394696418865,
+          "rank_rho_confidence": 0.023721787194841092
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.05559430803571429,
+          "q_mean": 0.20133253198858314,
+          "rank_rho": 0.6930492354260205,
+          "score_mae": 0.08403928424635004,
+          "weight_l1": 0.5674155701464654,
+          "rank_rho_confidence": -0.0005542591908321988
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9401702788497288,
+          "rank_rho": -0.2024362095757766,
+          "score_mae": 0.7819657857297928,
+          "weight_l1": 1.3791122276957073,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 82.42857142857143,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.0,
+          "candidate_fraction": 0.14558058925476602,
+          "token_fraction": 0.26674107142857145
+        }
+      }
+    },
+    {
+      "episode": 15,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.19903917454986833,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.04146567389312669
+        },
+        "legacy": {
+          "probes_per_image": 11.0,
+          "extra_protected_fraction": 0.019205729166666668,
+          "q_mean": 0.2299353653841305,
+          "rank_rho": 0.876369830077799,
+          "score_mae": 0.038744865099989326,
+          "weight_l1": 0.24484798844633765,
+          "rank_rho_confidence": -0.06354999215432197
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.18722098214285715,
+          "q_mean": 0.34147569907783765,
+          "rank_rho": 0.5556739437439576,
+          "score_mae": 0.20281643940285293,
+          "weight_l1": 0.8181885487986191,
+          "rank_rho_confidence": -0.05488178334792799
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.0847749255952381,
+          "q_mean": 0.27171797991016083,
+          "rank_rho": 0.6587585606470914,
+          "score_mae": 0.13823262110259704,
+          "weight_l1": 0.6401262123310548,
+          "rank_rho_confidence": -0.07379239829723479
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.044921875,
+          "q_mean": 0.24408460418624775,
+          "rank_rho": 0.7332494773766078,
+          "score_mae": 0.09805198792871371,
+          "weight_l1": 0.4932457909513142,
+          "rank_rho_confidence": -0.07275980583212274
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9373515796372202,
+          "rank_rho": -0.04146567389312669,
+          "score_mae": 0.7415585116495121,
+          "weight_l1": 1.3389091335542302,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 93.42857142857143,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.357142857142857,
+          "candidate_fraction": 0.12844036697247707,
+          "token_fraction": 0.20424107142857142
+        }
+      }
+    },
+    {
+      "episode": 16,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1503841212401834,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.04430288443301182
+        },
+        "legacy": {
+          "probes_per_image": 11.714285714285714,
+          "extra_protected_fraction": 0.019903273809523808,
+          "q_mean": 0.16942413483283086,
+          "rank_rho": 0.8475812533850307,
+          "score_mae": 0.06526734369471221,
+          "weight_l1": 0.4702077018574561,
+          "rank_rho_confidence": -0.020616469385393563
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.32814825148809523,
+          "q_mean": 0.30133324974042364,
+          "rank_rho": 0.4832558045363205,
+          "score_mae": 0.21432115147636793,
+          "weight_l1": 0.9240767542148056,
+          "rank_rho_confidence": -0.1192368919904305
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.12644159226190477,
+          "q_mean": 0.24163003394369986,
+          "rank_rho": 0.6189328865514956,
+          "score_mae": 0.14484537001362638,
+          "weight_l1": 0.7460647739702995,
+          "rank_rho_confidence": -0.035044960910820606
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.053548177083333336,
+          "q_mean": 0.1774867353717384,
+          "rank_rho": 0.6893060877399894,
+          "score_mae": 0.09668149499658153,
+          "weight_l1": 0.613615715716042,
+          "rank_rho_confidence": -0.09945307893057026
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8559636862004489,
+          "rank_rho": -0.04430288443301182,
+          "score_mae": 0.7062690367175494,
+          "weight_l1": 1.247291233020613,
+          "rank_rho_confidence": 0.9999999999999999
+        },
+        "coverage": {
+          "proposals_per_image": 82.28571428571429,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 11.5,
+          "q_rank_replacements_per_image": 5.142857142857143,
+          "candidate_fraction": 0.14583333333333334,
+          "token_fraction": 0.3579799107142857
+        }
+      }
+    },
+    {
+      "episode": 17,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1456286840860695,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": 0.011758393610074865
+        },
+        "legacy": {
+          "probes_per_image": 10.714285714285714,
+          "extra_protected_fraction": 0.025576636904761904,
+          "q_mean": 0.1923148154726301,
+          "rank_rho": 0.8418285997742472,
+          "score_mae": 0.06206494646114184,
+          "weight_l1": 0.4881813712781577,
+          "rank_rho_confidence": 0.025025182095656535
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.36983816964285715,
+          "q_mean": 0.3401785740468807,
+          "rank_rho": 0.4774575953756056,
+          "score_mae": 0.2245674496052683,
+          "weight_l1": 1.0703234603284058,
+          "rank_rho_confidence": 0.05775178299360705
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.14292689732142858,
+          "q_mean": 0.22829164166374558,
+          "rank_rho": 0.6482681298434408,
+          "score_mae": 0.11894220804893346,
+          "weight_l1": 0.7473256038210998,
+          "rank_rho_confidence": 0.07946153339981071
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.06884765625,
+          "q_mean": 0.20399988178860076,
+          "rank_rho": 0.7255531203020841,
+          "score_mae": 0.08398641087580648,
+          "weight_l1": 0.5851536981472079,
+          "rank_rho_confidence": 0.09378369212547012
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8581956143060465,
+          "rank_rho": 0.011758393610074865,
+          "score_mae": 0.7136134449794381,
+          "weight_l1": 1.426481707807233,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 72.28571428571429,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 11.928571428571429,
+          "q_rank_replacements_per_image": 5.928571428571429,
+          "candidate_fraction": 0.16600790513833993,
+          "token_fraction": 0.40345982142857145
+        }
+      }
+    },
+    {
+      "episode": 18,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.2098231262870269,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.24713648388128354
+        },
+        "legacy": {
+          "probes_per_image": 12.0,
+          "extra_protected_fraction": 0.019624255952380952,
+          "q_mean": 0.24739598324642437,
+          "rank_rho": 0.8092260112066655,
+          "score_mae": 0.0835174517070233,
+          "weight_l1": 0.43310888273304726,
+          "rank_rho_confidence": -0.17426653936416758
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.26932198660714285,
+          "q_mean": 0.41586590228569903,
+          "rank_rho": 0.5276420953528278,
+          "score_mae": 0.25713580014264226,
+          "weight_l1": 0.8963728897896301,
+          "rank_rho_confidence": -0.042600793299795235
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.115234375,
+          "q_mean": 0.35969733822328204,
+          "rank_rho": 0.6296713420158838,
+          "score_mae": 0.20270915512360357,
+          "weight_l1": 0.7893153400060939,
+          "rank_rho_confidence": -0.12598142218192232
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.06424386160714286,
+          "q_mean": 0.3183153089546468,
+          "rank_rho": 0.6963798522987837,
+          "score_mae": 0.16467939439030696,
+          "weight_l1": 0.7145734069482923,
+          "rank_rho_confidence": -0.10726440647726551
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9094194552598719,
+          "rank_rho": -0.2471364838812835,
+          "score_mae": 0.7030739604900142,
+          "weight_l1": 1.2751012526212402,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 83.57142857142857,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.857142857142857,
+          "candidate_fraction": 0.14358974358974358,
+          "token_fraction": 0.29380580357142855
+        }
+      }
+    },
+    {
+      "episode": 19,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.17775672358934796,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.0767737559538573
+        },
+        "legacy": {
+          "probes_per_image": 11.571428571428571,
+          "extra_protected_fraction": 0.021809895833333332,
+          "q_mean": 0.19927812881393864,
+          "rank_rho": 0.8958903832234096,
+          "score_mae": 0.05218228061020407,
+          "weight_l1": 0.31965997862339424,
+          "rank_rho_confidence": -0.08345270574657955
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.18082682291666666,
+          "q_mean": 0.31793527956027146,
+          "rank_rho": 0.4988256791573236,
+          "score_mae": 0.21072222187071094,
+          "weight_l1": 0.9432740960453109,
+          "rank_rho_confidence": 0.07937548402771803
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.08024088541666667,
+          "q_mean": 0.24903499588375402,
+          "rank_rho": 0.6407868961991487,
+          "score_mae": 0.14155056820337328,
+          "weight_l1": 0.7403028646312522,
+          "rank_rho_confidence": 0.04894184580964868
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.04552641369047619,
+          "q_mean": 0.215236239598778,
+          "rank_rho": 0.7077763323732925,
+          "score_mae": 0.09473104590279008,
+          "weight_l1": 0.5526686001895776,
+          "rank_rho_confidence": -0.021970429386366747
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9496528997265673,
+          "rank_rho": -0.0767737559538573,
+          "score_mae": 0.7728858610126126,
+          "weight_l1": 1.3442322547586985,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 93.92857142857143,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.071428571428571,
+          "candidate_fraction": 0.12775665399239544,
+          "token_fraction": 0.197265625
+        }
+      }
+    },
+    {
+      "episode": 20,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.2156933705439745,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.1791775704719049
+        },
+        "legacy": {
+          "probes_per_image": 14.0,
+          "extra_protected_fraction": 0.024297805059523808,
+          "q_mean": 0.26604796253319357,
+          "rank_rho": 0.8490618087578016,
+          "score_mae": 0.07845996155398904,
+          "weight_l1": 0.4424207829631209,
+          "rank_rho_confidence": -0.03810215578985731
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.26932198660714285,
+          "q_mean": 0.39867892555382617,
+          "rank_rho": 0.4978234570588325,
+          "score_mae": 0.26882986305428197,
+          "weight_l1": 0.9668205113511784,
+          "rank_rho_confidence": -0.04009900739518428
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.11383928571428571,
+          "q_mean": 0.35989682785662563,
+          "rank_rho": 0.5766877065817648,
+          "score_mae": 0.22262580661773596,
+          "weight_l1": 0.8812254975335745,
+          "rank_rho_confidence": 0.017951417536862038
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.06580171130952381,
+          "q_mean": 0.35342391591792904,
+          "rank_rho": 0.6209474542040181,
+          "score_mae": 0.19908565260441513,
+          "weight_l1": 0.8129784800825672,
+          "rank_rho_confidence": 0.022803083604557583
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.922724150376063,
+          "rank_rho": -0.1791775704719049,
+          "score_mae": 0.7120392993228174,
+          "weight_l1": 1.2354371141524396,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 78.0,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.642857142857143,
+          "candidate_fraction": 0.15384615384615385,
+          "token_fraction": 0.29380580357142855
+        }
+      }
+    },
+    {
+      "episode": 21,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.22628837800015403,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": 0.016506304702288106
+        },
+        "legacy": {
+          "probes_per_image": 13.0,
+          "extra_protected_fraction": 0.019391741071428572,
+          "q_mean": 0.2635546791054324,
+          "rank_rho": 0.8847216808985582,
+          "score_mae": 0.05480078741229793,
+          "weight_l1": 0.326756674096579,
+          "rank_rho_confidence": 0.09281316454993263
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.34119233630952384,
+          "q_mean": 0.45017977073430737,
+          "rank_rho": 0.4520806231999231,
+          "score_mae": 0.28511493224541545,
+          "weight_l1": 0.9780517241721873,
+          "rank_rho_confidence": 0.1479619889312894
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.13827659970238096,
+          "q_mean": 0.3771322672264433,
+          "rank_rho": 0.6626961580177482,
+          "score_mae": 0.2023960718268906,
+          "weight_l1": 0.8223380089739006,
+          "rank_rho_confidence": 0.14989196354286652
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.06749906994047619,
+          "q_mean": 0.3257951026475,
+          "rank_rho": 0.7146704055962464,
+          "score_mae": 0.13338928744484296,
+          "weight_l1": 0.636544503980189,
+          "rank_rho_confidence": 0.08940155787426805
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9191742416150529,
+          "rank_rho": 0.016506304702288106,
+          "score_mae": 0.6996526981624942,
+          "weight_l1": 1.2599276495288048,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 82.71428571428571,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.785714285714286,
+          "candidate_fraction": 0.14507772020725387,
+          "token_fraction": 0.37220982142857145
+        }
+      }
+    },
+    {
+      "episode": 22,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1769422997256871,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.01055876412854764
+        },
+        "legacy": {
+          "probes_per_image": 10.714285714285714,
+          "extra_protected_fraction": 0.024297805059523808,
+          "q_mean": 0.21655420848826135,
+          "rank_rho": 0.8593396469951055,
+          "score_mae": 0.061544928476071306,
+          "weight_l1": 0.3947513095872828,
+          "rank_rho_confidence": 0.018419627355601566
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.22916666666666666,
+          "q_mean": 0.30275187816139454,
+          "rank_rho": 0.6067872707670037,
+          "score_mae": 0.17756454818289905,
+          "weight_l1": 0.8304748511041228,
+          "rank_rho_confidence": -0.08398165629856097
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.09561011904761904,
+          "q_mean": 0.22656548992471137,
+          "rank_rho": 0.7745152130228135,
+          "score_mae": 0.11123186827240722,
+          "weight_l1": 0.5934529150427178,
+          "rank_rho_confidence": -0.026733515218084546
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.04994419642857143,
+          "q_mean": 0.2038135396072427,
+          "rank_rho": 0.812564220671084,
+          "score_mae": 0.08431682073867303,
+          "weight_l1": 0.4583603132171863,
+          "rank_rho_confidence": -0.0048111722455342915
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9001626632588723,
+          "rank_rho": -0.01055876412854764,
+          "score_mae": 0.7269463472678267,
+          "weight_l1": 1.3379345442048916,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 91.21428571428571,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.5,
+          "candidate_fraction": 0.13155833985904464,
+          "token_fraction": 0.25
+        }
+      }
+    },
+    {
+      "episode": 23,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.16079496573354235,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.14537282155891096
+        },
+        "legacy": {
+          "probes_per_image": 11.285714285714286,
+          "extra_protected_fraction": 0.019112723214285716,
+          "q_mean": 0.19074750363757276,
+          "rank_rho": 0.8403733530403269,
+          "score_mae": 0.055833384905573935,
+          "weight_l1": 0.4049108735885264,
+          "rank_rho_confidence": -0.08471307596134867
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.19975353422619047,
+          "q_mean": 0.31039257984243934,
+          "rank_rho": 0.5406785752248674,
+          "score_mae": 0.20455798083844545,
+          "weight_l1": 0.972871451352282,
+          "rank_rho_confidence": -0.0016020368392547113
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.08679780505952381,
+          "q_mean": 0.25534887593837674,
+          "rank_rho": 0.6836647921401492,
+          "score_mae": 0.12705605736451536,
+          "weight_l1": 0.7417693672164686,
+          "rank_rho_confidence": 0.006182900471246856
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.04541015625,
+          "q_mean": 0.21961048084217077,
+          "rank_rho": 0.742793365087239,
+          "score_mae": 0.09940546116352518,
+          "weight_l1": 0.6388244694997971,
+          "rank_rho_confidence": -0.04628190786643114
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9295978499504911,
+          "rank_rho": -0.14537282155891096,
+          "score_mae": 0.7692751816597633,
+          "weight_l1": 1.3389404630644677,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 83.78571428571429,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.785714285714286,
+          "candidate_fraction": 0.1432225063938619,
+          "token_fraction": 0.21791294642857142
+        }
+      }
+    },
+    {
+      "episode": 24,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.12714404550744843,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.20186423433774892
+        },
+        "legacy": {
+          "probes_per_image": 11.571428571428571,
+          "extra_protected_fraction": 0.018694196428571428,
+          "q_mean": 0.17887301778375264,
+          "rank_rho": 0.7285218236392813,
+          "score_mae": 0.06425875599009057,
+          "weight_l1": 0.5605140406666071,
+          "rank_rho_confidence": -0.21190417136985543
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.29847935267857145,
+          "q_mean": 0.3546254696830255,
+          "rank_rho": 0.41361908473838466,
+          "score_mae": 0.2529608121457179,
+          "weight_l1": 1.144183151283587,
+          "rank_rho_confidence": -0.007073764558794499
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.11583891369047619,
+          "q_mean": 0.21599392729813713,
+          "rank_rho": 0.5539529563021043,
+          "score_mae": 0.1254697821474466,
+          "weight_l1": 0.8166776137153443,
+          "rank_rho_confidence": -0.15816380763409785
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.04820033482142857,
+          "q_mean": 0.19077446893223451,
+          "rank_rho": 0.6852668289794039,
+          "score_mae": 0.08998666329302056,
+          "weight_l1": 0.6539807270526782,
+          "rank_rho_confidence": -0.21172701089789991
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8840822934118625,
+          "rank_rho": -0.20186423433774892,
+          "score_mae": 0.764108465991792,
+          "weight_l1": 1.480890153112941,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 84.78571428571429,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.071428571428571,
+          "candidate_fraction": 0.14153327716933445,
+          "token_fraction": 0.3256138392857143
+        }
+      }
+    },
+    {
+      "episode": 25,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.10447842912503169,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.0789090389125925
+        },
+        "legacy": {
+          "probes_per_image": 11.857142857142858,
+          "extra_protected_fraction": 0.015555245535714286,
+          "q_mean": 0.11322476301606785,
+          "rank_rho": 0.814044776043855,
+          "score_mae": 0.032580569492562786,
+          "weight_l1": 0.33076373237885087,
+          "rank_rho_confidence": -0.03680279004273663
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.24937220982142858,
+          "q_mean": 0.24832620643022807,
+          "rank_rho": 0.5207875800308163,
+          "score_mae": 0.17038259182000612,
+          "weight_l1": 1.076037400811,
+          "rank_rho_confidence": -0.04726168112614804
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.10237630208333333,
+          "q_mean": 0.1687397318104165,
+          "rank_rho": 0.6177104792950027,
+          "score_mae": 0.10125396518471289,
+          "weight_l1": 0.8927559580399141,
+          "rank_rho_confidence": -0.110970225465657
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.04820033482142857,
+          "q_mean": 0.13746163976901704,
+          "rank_rho": 0.709570714867813,
+          "score_mae": 0.06279464752844996,
+          "weight_l1": 0.624515211065871,
+          "rank_rho_confidence": -0.1445423473180726
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9227120869151129,
+          "rank_rho": -0.0789090389125925,
+          "score_mae": 0.8185984861126963,
+          "weight_l1": 1.5259035948677298,
+          "rank_rho_confidence": 0.9999999999999999
+        },
+        "coverage": {
+          "proposals_per_image": 83.0,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.0,
+          "candidate_fraction": 0.14457831325301204,
+          "token_fraction": 0.2720424107142857
+        }
+      }
+    },
+    {
+      "episode": 26,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.17548783069592966,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.3443847722981763
+        },
+        "legacy": {
+          "probes_per_image": 12.0,
+          "extra_protected_fraction": 0.019182477678571428,
+          "q_mean": 0.18429160117419685,
+          "rank_rho": 0.8484873026558887,
+          "score_mae": 0.048385304031132975,
+          "weight_l1": 0.28946031343393563,
+          "rank_rho_confidence": -0.30599915975319025
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.2913178943452381,
+          "q_mean": 0.38900840547291926,
+          "rank_rho": 0.42306933048526796,
+          "score_mae": 0.2651548890927127,
+          "weight_l1": 1.0318201585163254,
+          "rank_rho_confidence": -0.1663891152606031
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.12513950892857142,
+          "q_mean": 0.2734683992794102,
+          "rank_rho": 0.5074027768638548,
+          "score_mae": 0.1705086025704909,
+          "weight_l1": 0.8533216024982685,
+          "rank_rho_confidence": -0.30245088858631014
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.06398809523809523,
+          "q_mean": 0.22462670577117363,
+          "rank_rho": 0.6522846108290604,
+          "score_mae": 0.1151194641472558,
+          "weight_l1": 0.6507578335620651,
+          "rank_rho_confidence": -0.2849221253182562
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9383018464682777,
+          "rank_rho": -0.3443847722981763,
+          "score_mae": 0.7694697770644046,
+          "weight_l1": 1.3559036143969418,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 82.35714285714286,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.428571428571429,
+          "candidate_fraction": 0.14570685169124023,
+          "token_fraction": 0.3178013392857143
+        }
+      }
+    },
+    {
+      "episode": 27,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.21573054900373523,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.13985047656166957
+        },
+        "legacy": {
+          "probes_per_image": 10.285714285714286,
+          "extra_protected_fraction": 0.02464657738095238,
+          "q_mean": 0.25309321685479313,
+          "rank_rho": 0.8705412505504629,
+          "score_mae": 0.06610085011990713,
+          "weight_l1": 0.34700390571039225,
+          "rank_rho_confidence": -0.08035492835124343
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.2808314732142857,
+          "q_mean": 0.38781854766848955,
+          "rank_rho": 0.5128213564418079,
+          "score_mae": 0.23636931827042934,
+          "weight_l1": 0.8738273328692941,
+          "rank_rho_confidence": 0.02483030557650549
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.1129789806547619,
+          "q_mean": 0.30453588840352863,
+          "rank_rho": 0.654104301962432,
+          "score_mae": 0.15331598201645122,
+          "weight_l1": 0.6754645141837964,
+          "rank_rho_confidence": -0.08759319906256804
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.056803385416666664,
+          "q_mean": 0.2812559509220745,
+          "rank_rho": 0.722007379999089,
+          "score_mae": 0.12093905137531184,
+          "weight_l1": 0.5552129876537906,
+          "rank_rho_confidence": -0.02395209580838324
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.909265031804253,
+          "rank_rho": -0.13985047656166957,
+          "score_mae": 0.6962449632800118,
+          "weight_l1": 1.2609110571935087,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 73.57142857142857,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.571428571428571,
+          "candidate_fraction": 0.16310679611650486,
+          "token_fraction": 0.30636160714285715
+        }
+      }
+    },
+    {
+      "episode": 28,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.22414832311699423,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.19328966749510285
+        },
+        "legacy": {
+          "probes_per_image": 11.571428571428571,
+          "extra_protected_fraction": 0.02759951636904762,
+          "q_mean": 0.28054391643594023,
+          "rank_rho": 0.8743856327918974,
+          "score_mae": 0.07249155915917975,
+          "weight_l1": 0.38629915890573624,
+          "rank_rho_confidence": -0.11203628246465651
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.31894066220238093,
+          "q_mean": 0.39009708644772007,
+          "rank_rho": 0.529547835858292,
+          "score_mae": 0.23788788417920814,
+          "weight_l1": 0.8517481925438308,
+          "rank_rho_confidence": 0.045337895637296836
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.13802083333333334,
+          "q_mean": 0.33804166420068377,
+          "rank_rho": 0.7595223753676081,
+          "score_mae": 0.1605052267295687,
+          "weight_l1": 0.6406983408194513,
+          "rank_rho_confidence": -0.0582174619484615
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.07184709821428571,
+          "q_mean": 0.3129389514898171,
+          "rank_rho": 0.804574283385891,
+          "score_mae": 0.13109491428948195,
+          "weight_l1": 0.558835255384165,
+          "rank_rho_confidence": -0.10653671524238086
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9070850005633536,
+          "rank_rho": -0.19328966749510285,
+          "score_mae": 0.6849353819998664,
+          "weight_l1": 1.1886328798132533,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 69.42857142857143,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.428571428571429,
+          "candidate_fraction": 0.1728395061728395,
+          "token_fraction": 0.34793526785714285
+        }
+      }
+    },
+    {
+      "episode": 29,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1588612044047043,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": 0.04796746321389344
+        },
+        "legacy": {
+          "probes_per_image": 11.0,
+          "extra_protected_fraction": 0.016787574404761904,
+          "q_mean": 0.18601661220972815,
+          "rank_rho": 0.8358836005081975,
+          "score_mae": 0.05889819483796034,
+          "weight_l1": 0.3949124751048889,
+          "rank_rho_confidence": -0.0020904935690748685
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.2578125,
+          "q_mean": 0.39207161059112916,
+          "rank_rho": 0.39056291474531923,
+          "score_mae": 0.2931041822680769,
+          "weight_l1": 1.1093135615604521,
+          "rank_rho_confidence": 0.09746356821437431
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.09577287946428571,
+          "q_mean": 0.28181864068416507,
+          "rank_rho": 0.573863262486017,
+          "score_mae": 0.17620582838194074,
+          "weight_l1": 0.8926668885159774,
+          "rank_rho_confidence": -0.019262405029332713
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.04017857142857143,
+          "q_mean": 0.21014018615912966,
+          "rank_rho": 0.7296581815236814,
+          "score_mae": 0.08554135505201235,
+          "weight_l1": 0.5302545853500205,
+          "rank_rho_confidence": -0.04180227878984213
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9520376652537834,
+          "rank_rho": 0.04796746321389344,
+          "score_mae": 0.793740475476899,
+          "weight_l1": 1.3853873283206668,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 84.21428571428571,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.142857142857143,
+          "candidate_fraction": 0.14249363867684478,
+          "token_fraction": 0.28125
+        }
+      }
+    },
+    {
+      "episode": 30,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1602750366344742,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.2709011393949211
+        },
+        "legacy": {
+          "probes_per_image": 11.285714285714286,
+          "extra_protected_fraction": 0.024855840773809524,
+          "q_mean": 0.18625550742777053,
+          "rank_rho": 0.8608100789123362,
+          "score_mae": 0.052339540651209514,
+          "weight_l1": 0.3515798925963392,
+          "rank_rho_confidence": -0.28438305131073444
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.2828776041666667,
+          "q_mean": 0.3850662442808095,
+          "rank_rho": 0.39863637053871975,
+          "score_mae": 0.2569777256566863,
+          "weight_l1": 1.0115455230576247,
+          "rank_rho_confidence": 0.028654440906859157
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.11902436755952381,
+          "q_mean": 0.2667341338401437,
+          "rank_rho": 0.6526186848618909,
+          "score_mae": 0.14515422960691063,
+          "weight_l1": 0.7875035203755913,
+          "rank_rho_confidence": -0.19086763075708266
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.06498790922619048,
+          "q_mean": 0.21739163299475384,
+          "rank_rho": 0.7439778093854558,
+          "score_mae": 0.09141481551797911,
+          "weight_l1": 0.5820551194949108,
+          "rank_rho_confidence": -0.2463821300762803
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.848434493883435,
+          "rank_rho": -0.2709011393949211,
+          "score_mae": 0.6901232517169019,
+          "weight_l1": 1.2925111987735276,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 81.64285714285714,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.928571428571429,
+          "candidate_fraction": 0.14698162729658792,
+          "token_fraction": 0.30859375
+        }
+      }
+    },
+    {
+      "episode": 31,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.16101821493685128,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.0986201730098552
+        },
+        "legacy": {
+          "probes_per_image": 11.142857142857142,
+          "extra_protected_fraction": 0.022019159226190476,
+          "q_mean": 0.20325295377253585,
+          "rank_rho": 0.8159277387743534,
+          "score_mae": 0.08373122569942837,
+          "weight_l1": 0.5673207639600227,
+          "rank_rho_confidence": -0.0017361726251638738
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.2831333705357143,
+          "q_mean": 0.33566155705204215,
+          "rank_rho": 0.6058888140878008,
+          "score_mae": 0.23046163962838728,
+          "weight_l1": 0.9425186076745709,
+          "rank_rho_confidence": -0.09347239586760546
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.1115141369047619,
+          "q_mean": 0.24466901690275739,
+          "rank_rho": 0.6767985584199311,
+          "score_mae": 0.14326367301988108,
+          "weight_l1": 0.7775946273797761,
+          "rank_rho_confidence": 0.01959900992604816
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.05601283482142857,
+          "q_mean": 0.22095393070299843,
+          "rank_rho": 0.7864887300631199,
+          "score_mae": 0.10667207145808806,
+          "weight_l1": 0.636374269623385,
+          "rank_rho_confidence": -0.04153653808190888
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8776567563183574,
+          "rank_rho": -0.0986201730098552,
+          "score_mae": 0.7167334303633086,
+          "weight_l1": 1.3022950098847834,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 80.64285714285714,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.714285714285714,
+          "candidate_fraction": 0.1488042515500443,
+          "token_fraction": 0.30887276785714285
+        }
+      }
+    },
+    {
+      "episode": 32,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.2319232904194213,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": 0.0012704936703094238
+        },
+        "legacy": {
+          "probes_per_image": 11.714285714285714,
+          "extra_protected_fraction": 0.025274367559523808,
+          "q_mean": 0.254836895963961,
+          "rank_rho": 0.8941390254149352,
+          "score_mae": 0.05242023610002613,
+          "weight_l1": 0.25778951071925327,
+          "rank_rho_confidence": 0.047608080542212286
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.25832403273809523,
+          "q_mean": 0.32728147334299873,
+          "rank_rho": 0.5477143768253857,
+          "score_mae": 0.22668268790504723,
+          "weight_l1": 0.858327793720149,
+          "rank_rho_confidence": -0.0004504937715439789
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.1126069568452381,
+          "q_mean": 0.31986185157176444,
+          "rank_rho": 0.7246445401673408,
+          "score_mae": 0.14824661967348896,
+          "weight_l1": 0.636813174297361,
+          "rank_rho_confidence": 0.18287010088023453
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.06015159970238095,
+          "q_mean": 0.3021669901775739,
+          "rank_rho": 0.7900167543189193,
+          "score_mae": 0.11971020006327313,
+          "weight_l1": 0.527574865800972,
+          "rank_rho_confidence": 0.14324183416767483
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9213683831412486,
+          "rank_rho": 0.0012704936703094238,
+          "score_mae": 0.6910769464428187,
+          "weight_l1": 1.2736702167053386,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 94.0,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.071428571428571,
+          "candidate_fraction": 0.1276595744680851,
+          "token_fraction": 0.2818080357142857
+        }
+      }
+    },
+    {
+      "episode": 33,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.15026918307716744,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.08727431021304814
+        },
+        "legacy": {
+          "probes_per_image": 10.714285714285714,
+          "extra_protected_fraction": 0.019903273809523808,
+          "q_mean": 0.18833981246398954,
+          "rank_rho": 0.8659097696407693,
+          "score_mae": 0.07447646379015185,
+          "weight_l1": 0.5011936915431945,
+          "rank_rho_confidence": -0.029340305019715435
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.19898623511904762,
+          "q_mean": 0.3591899531607166,
+          "rank_rho": 0.5094629000663087,
+          "score_mae": 0.25620923813925234,
+          "weight_l1": 1.032531421744082,
+          "rank_rho_confidence": 0.12488041668143006
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.08737909226190477,
+          "q_mean": 0.27718985806284735,
+          "rank_rho": 0.635570785732002,
+          "score_mae": 0.17673301759588625,
+          "weight_l1": 0.8507685460067645,
+          "rank_rho_confidence": -0.07523499071172957
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.048037574404761904,
+          "q_mean": 0.2261838819399013,
+          "rank_rho": 0.7613091652704735,
+          "score_mae": 0.11404962333472232,
+          "weight_l1": 0.6356067124181969,
+          "rank_rho_confidence": -0.10098399987851855
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9370365731177108,
+          "rank_rho": -0.08727431021304814,
+          "score_mae": 0.7883920090079176,
+          "weight_l1": 1.3627270404380964,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 87.5,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.071428571428571,
+          "candidate_fraction": 0.13714285714285715,
+          "token_fraction": 0.21707589285714285
+        }
+      }
+    },
+    {
+      "episode": 34,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.2506695940678617,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.07150196648123872
+        },
+        "legacy": {
+          "probes_per_image": 12.0,
+          "extra_protected_fraction": 0.025088355654761904,
+          "q_mean": 0.26086867204107195,
+          "rank_rho": 0.8584715606825236,
+          "score_mae": 0.07169562615507918,
+          "weight_l1": 0.30128308573809154,
+          "rank_rho_confidence": -0.06454715252504291
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.24016462053571427,
+          "q_mean": 0.4109893370970981,
+          "rank_rho": 0.5771862867671251,
+          "score_mae": 0.24804643414814817,
+          "weight_l1": 0.8385628820733152,
+          "rank_rho_confidence": 0.10771356694894237
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.10693359375,
+          "q_mean": 0.32913793639212136,
+          "rank_rho": 0.679592632149058,
+          "score_mae": 0.1637089209370704,
+          "weight_l1": 0.6461261912899343,
+          "rank_rho_confidence": 0.052057339252180354
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.05754743303571429,
+          "q_mean": 0.29467736272006534,
+          "rank_rho": 0.745726636330045,
+          "score_mae": 0.1353076469066521,
+          "weight_l1": 0.5598650325730524,
+          "rank_rho_confidence": 0.01138635661896832
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9303757768188803,
+          "rank_rho": -0.07150196648123872,
+          "score_mae": 0.6808474231869518,
+          "weight_l1": 1.1664703009045163,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 89.28571428571429,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.642857142857143,
+          "candidate_fraction": 0.1344,
+          "token_fraction": 0.26199776785714285
+        }
+      }
+    },
+    {
+      "episode": 35,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.18506059938551006,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.05471727719539788
+        },
+        "legacy": {
+          "probes_per_image": 10.714285714285714,
+          "extra_protected_fraction": 0.028855096726190476,
+          "q_mean": 0.20868693963728985,
+          "rank_rho": 0.9097164926275936,
+          "score_mae": 0.05107065907365925,
+          "weight_l1": 0.31440730270465,
+          "rank_rho_confidence": 0.05696721518923271
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.37648809523809523,
+          "q_mean": 0.38341551706181565,
+          "rank_rho": 0.576277706632382,
+          "score_mae": 0.23192187177372844,
+          "weight_l1": 0.9242038119300314,
+          "rank_rho_confidence": 0.007119320108725915
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.15806361607142858,
+          "q_mean": 0.27382917898313125,
+          "rank_rho": 0.7057946659512759,
+          "score_mae": 0.1269289982711435,
+          "weight_l1": 0.6649932926956099,
+          "rank_rho_confidence": 0.02574394743901884
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.07626488095238096,
+          "q_mean": 0.23164968563001548,
+          "rank_rho": 0.8182966273707868,
+          "score_mae": 0.08419893560836773,
+          "weight_l1": 0.4917354800836124,
+          "rank_rho_confidence": -0.025088453692783497
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.8520892297772091,
+          "rank_rho": -0.05471727719539788,
+          "score_mae": 0.6684754770868726,
+          "weight_l1": 1.2546608365960104,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 80.28571428571429,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 11.642857142857142,
+          "q_rank_replacements_per_image": 6.0,
+          "candidate_fraction": 0.1494661921708185,
+          "token_fraction": 0.4107142857142857
+        }
+      }
+    },
+    {
+      "episode": 36,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.20458106505785048,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.19317830948415934
+        },
+        "legacy": {
+          "probes_per_image": 11.857142857142858,
+          "extra_protected_fraction": 0.01783389136904762,
+          "q_mean": 0.23625889334323805,
+          "rank_rho": 0.7968146547142404,
+          "score_mae": 0.07416792474994084,
+          "weight_l1": 0.38279042430029275,
+          "rank_rho_confidence": -0.12819837923476804
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.21407645089285715,
+          "q_mean": 0.35541316615729734,
+          "rank_rho": 0.5285253668487202,
+          "score_mae": 0.2358707289001058,
+          "weight_l1": 0.9022071609523236,
+          "rank_rho_confidence": -0.1784866446312785
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.08984375,
+          "q_mean": 0.3046793459681457,
+          "rank_rho": 0.576664928806799,
+          "score_mae": 0.18421563729203627,
+          "weight_l1": 0.7861745301437969,
+          "rank_rho_confidence": -0.10050566660423871
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.045712425595238096,
+          "q_mean": 0.27679771161500516,
+          "rank_rho": 0.5857228906514951,
+          "score_mae": 0.15716667724542446,
+          "weight_l1": 0.7139068865401746,
+          "rank_rho_confidence": -0.06830801625826961
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9343626891184181,
+          "rank_rho": -0.19317830948415934,
+          "score_mae": 0.7350468258478935,
+          "weight_l1": 1.295108336663738,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 85.35714285714286,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.857142857142857,
+          "candidate_fraction": 0.14058577405857742,
+          "token_fraction": 0.23353794642857142
+        }
+      }
+    },
+    {
+      "episode": 37,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.16568950926286866,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.035270119102454436
+        },
+        "legacy": {
+          "probes_per_image": 11.0,
+          "extra_protected_fraction": 0.023530505952380952,
+          "q_mean": 0.1905783957087824,
+          "rank_rho": 0.8852227919478036,
+          "score_mae": 0.052728261884698625,
+          "weight_l1": 0.3537593677055076,
+          "rank_rho_confidence": -0.030423514762529046
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.24067615327380953,
+          "q_mean": 0.3665280546782408,
+          "rank_rho": 0.37086796664579796,
+          "score_mae": 0.26816237819415456,
+          "weight_l1": 1.1321680468892548,
+          "rank_rho_confidence": -0.011269944010930533
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.09812127976190477,
+          "q_mean": 0.2522413949610814,
+          "rank_rho": 0.6588926964330005,
+          "score_mae": 0.1502055085380814,
+          "weight_l1": 0.80833941486123,
+          "rank_rho_confidence": -0.0637347452179327
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.048177083333333336,
+          "q_mean": 0.21804888760824706,
+          "rank_rho": 0.7512844134216774,
+          "score_mae": 0.11258813807008619,
+          "weight_l1": 0.659582420282196,
+          "rank_rho_confidence": 0.0621554861536437
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9022829878305856,
+          "rank_rho": -0.035270119102454436,
+          "score_mae": 0.7388542426528281,
+          "weight_l1": 1.345556265129548,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 74.07142857142857,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 6.071428571428571,
+          "candidate_fraction": 0.16200578592092574,
+          "token_fraction": 0.26255580357142855
+        }
+      }
+    },
+    {
+      "episode": 38,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.1743891100375756,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.10226714786825336
+        },
+        "legacy": {
+          "probes_per_image": 11.714285714285714,
+          "extra_protected_fraction": 0.01950799851190476,
+          "q_mean": 0.22827332716290544,
+          "rank_rho": 0.7843653352635389,
+          "score_mae": 0.08051070557553976,
+          "weight_l1": 0.5010400732334261,
+          "rank_rho_confidence": 0.02396981185557879
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.20256696428571427,
+          "q_mean": 0.43368860399940123,
+          "rank_rho": 0.35779075829743734,
+          "score_mae": 0.29326341234508063,
+          "weight_l1": 1.015523791938226,
+          "rank_rho_confidence": 0.17974954570993265
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.08414713541666667,
+          "q_mean": 0.3312610175763655,
+          "rank_rho": 0.5412733282378608,
+          "score_mae": 0.20236084121247047,
+          "weight_l1": 0.859170701890354,
+          "rank_rho_confidence": 0.10805017184565781
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.04355003720238095,
+          "q_mean": 0.28219746838906573,
+          "rank_rho": 0.6427989329877861,
+          "score_mae": 0.13737412279012398,
+          "weight_l1": 0.6985583724122476,
+          "rank_rho_confidence": 0.007354690450038218
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9356041634874798,
+          "rank_rho": -0.10226714786825336,
+          "score_mae": 0.761215053449904,
+          "weight_l1": 1.2232334249011325,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 97.78571428571429,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.642857142857143,
+          "candidate_fraction": 0.12271731190650109,
+          "token_fraction": 0.22098214285714285
+        }
+      }
+    },
+    {
+      "episode": 39,
+      "candidates": 168,
+      "audit": {
+        "separate": {
+          "probes_per_image": 24.0,
+          "extra_protected_fraction": 0.0,
+          "q_mean": 0.13133797607884995,
+          "rank_rho": 1.0,
+          "score_mae": 0.0,
+          "weight_l1": 0.0,
+          "rank_rho_confidence": -0.2874074336534033
+        },
+        "legacy": {
+          "probes_per_image": 13.142857142857142,
+          "extra_protected_fraction": 0.025041852678571428,
+          "q_mean": 0.15731254755740842,
+          "rank_rho": 0.8223763799535335,
+          "score_mae": 0.06049046046520134,
+          "weight_l1": 0.5132464997685805,
+          "rank_rho_confidence": -0.28256082931347787
+        },
+        "one": {
+          "probes_per_image": 2.0,
+          "extra_protected_fraction": 0.3117792038690476,
+          "q_mean": 0.3070215143999914,
+          "rank_rho": 0.5347538228698985,
+          "score_mae": 0.22037401896116457,
+          "weight_l1": 1.0956387367530058,
+          "rank_rho_confidence": -0.16570831287551696
+        },
+        "two": {
+          "probes_per_image": 4.0,
+          "extra_protected_fraction": 0.11648995535714286,
+          "q_mean": 0.22475218128573124,
+          "rank_rho": 0.6431861551622031,
+          "score_mae": 0.13981004705364722,
+          "weight_l1": 0.8851634408413283,
+          "rank_rho_confidence": -0.17762108918258163
+        },
+        "three": {
+          "probes_per_image": 6.0,
+          "extra_protected_fraction": 0.05408296130952381,
+          "q_mean": 0.18604684977928393,
+          "rank_rho": 0.7147412697850286,
+          "score_mae": 0.10829348577219766,
+          "weight_l1": 0.7847924762019249,
+          "rank_rho_confidence": -0.21162071461472665
+        },
+        "confidence": {
+          "probes_per_image": 0,
+          "extra_protected_fraction": null,
+          "q_mean": 0.9003269340984936,
+          "rank_rho": -0.2874074336534033,
+          "score_mae": 0.7745068876251062,
+          "weight_l1": 1.437059671947711,
+          "rank_rho_confidence": 1.0
+        },
+        "coverage": {
+          "proposals_per_image": 75.28571428571429,
+          "selected_per_image": 12.0,
+          "comparison_band_per_image": 12.0,
+          "q_rank_replacements_per_image": 5.785714285714286,
+          "candidate_fraction": 0.15939278937381404,
+          "token_fraction": 0.34012276785714285
+        }
+      }
+    }
+  ],
+  "summary": {
+    "separate": {
+      "probes_per_image": {
+        "mean": 23.992857142857144,
+        "lo": 23.978571428571428,
+        "hi": 24.0
+      },
+      "extra_protected_fraction": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "q_mean": {
+        "mean": 0.1795484938943007,
+        "lo": 0.16886913459121847,
+        "hi": 0.18989568327891224
+      },
+      "rank_rho": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "score_mae": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "weight_l1": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "rank_rho_confidence": {
+        "mean": -0.0993705664416086,
+        "lo": -0.13302594560000372,
+        "hi": -0.06577223473615683
+      }
+    },
+    "legacy": {
+      "probes_per_image": {
+        "mean": 11.767857142857142,
+        "lo": 11.496428571428572,
+        "hi": 12.075
+      },
+      "extra_protected_fraction": {
+        "mean": 0.021349082154510902,
+        "lo": 0.020077514648437496,
+        "hi": 0.022610825906864064
+      },
+      "q_mean": {
+        "mean": 0.21032701210233223,
+        "lo": 0.19769422712026669,
+        "hi": 0.22220312429258318
+      },
+      "rank_rho": {
+        "mean": 0.8519334780806371,
+        "lo": 0.8393710682170217,
+        "hi": 0.8635909607868535
+      },
+      "score_mae": {
+        "mean": 0.061374820580697466,
+        "lo": 0.056483733739303044,
+        "hi": 0.06595601676785535
+      },
+      "weight_l1": {
+        "mean": 0.3874344199679399,
+        "lo": 0.36172493086555396,
+        "hi": 0.41672726994718173
+      },
+      "rank_rho_confidence": {
+        "mean": -0.055292133081502645,
+        "lo": -0.08929399215048336,
+        "hi": -0.02179414267252587
+      }
+    },
+    "one": {
+      "probes_per_image": {
+        "mean": 2.0,
+        "lo": 2.0,
+        "hi": 2.0
+      },
+      "extra_protected_fraction": {
+        "mean": 0.2699225123148845,
+        "lo": 0.2529246448335194,
+        "hi": 0.2872886833676783
+      },
+      "q_mean": {
+        "mean": 0.3593075906658595,
+        "lo": 0.34406543767503883,
+        "hi": 0.37289394189284447
+      },
+      "rank_rho": {
+        "mean": 0.49118724154179355,
+        "lo": 0.470561973375029,
+        "hi": 0.5125304607382851
+      },
+      "score_mae": {
+        "mean": 0.23747632731576784,
+        "lo": 0.22652928409246936,
+        "hi": 0.2472968914647947
+      },
+      "weight_l1": {
+        "mean": 0.9703559537841546,
+        "lo": 0.9408380477638594,
+        "hi": 0.9977445139949407
+      },
+      "rank_rho_confidence": {
+        "mean": 0.02023109584991718,
+        "lo": -0.017069246974712085,
+        "hi": 0.05384233940535896
+      }
+    },
+    "two": {
+      "probes_per_image": {
+        "mean": 4.0,
+        "lo": 4.0,
+        "hi": 4.0
+      },
+      "extra_protected_fraction": {
+        "mean": 0.11050726342871484,
+        "lo": 0.10451889134383517,
+        "hi": 0.11666356921127591
+      },
+      "q_mean": {
+        "mean": 0.27845591827911986,
+        "lo": 0.262596819202868,
+        "hi": 0.29274354409474873
+      },
+      "rank_rho": {
+        "mean": 0.6386775558314941,
+        "lo": 0.6177171506716442,
+        "hi": 0.6591639900300372
+      },
+      "score_mae": {
+        "mean": 0.15457145522591625,
+        "lo": 0.14480285111275523,
+        "hi": 0.16382746763688238
+      },
+      "weight_l1": {
+        "mean": 0.768470994881505,
+        "lo": 0.7402124156452506,
+        "hi": 0.7958953291977842
+      },
+      "rank_rho_confidence": {
+        "mean": -0.00989667772108994,
+        "lo": -0.049599333197160964,
+        "hi": 0.028518727294074297
+      }
+    },
+    "three": {
+      "probes_per_image": {
+        "mean": 6.0,
+        "lo": 6.0,
+        "hi": 6.0
+      },
+      "extra_protected_fraction": {
+        "mean": 0.055907677865479774,
+        "lo": 0.052775168230119136,
+        "hi": 0.059160309100520385
+      },
+      "q_mean": {
+        "mean": 0.2437394245210375,
+        "lo": 0.22784433950685162,
+        "hi": 0.25843078609524794
+      },
+      "rank_rho": {
+        "mean": 0.7232125263342211,
+        "lo": 0.7047356600226622,
+        "hi": 0.7411248503626728
+      },
+      "score_mae": {
+        "mean": 0.11297219178229878,
+        "lo": 0.10384710017498987,
+        "hi": 0.12188373313608006
+      },
+      "weight_l1": {
+        "mean": 0.6168499566358692,
+        "lo": 0.5855559150558226,
+        "hi": 0.6468812876744277
+      },
+      "rank_rho_confidence": {
+        "mean": -0.031240871924424662,
+        "lo": -0.06917082273764737,
+        "hi": 0.004735791196542287
+      }
+    },
+    "confidence": {
+      "probes_per_image": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "q_mean": {
+        "mean": 0.9072649022970156,
+        "lo": 0.8989968040726392,
+        "hi": 0.9150531652559705
+      },
+      "rank_rho": {
+        "mean": -0.0993705664416086,
+        "lo": -0.13302594560000372,
+        "hi": -0.06577223473615683
+      },
+      "score_mae": {
+        "mean": 0.7300525355417018,
+        "lo": 0.7192745084486889,
+        "hi": 0.741867205667122
+      },
+      "weight_l1": {
+        "mean": 1.3182187982119276,
+        "lo": 1.2914160237028667,
+        "hi": 1.3460164029116914
+      },
+      "rank_rho_confidence": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      }
+    },
+    "coverage": {
+      "proposals_per_image": {
+        "mean": 82.18928571428572,
+        "lo": 79.825,
+        "hi": 84.44495535714285
+      },
+      "selected_per_image": {
+        "mean": 11.996428571428572,
+        "lo": 11.989285714285714,
+        "hi": 12.0
+      },
+      "comparison_band_per_image": {
+        "mean": 11.919642857142858,
+        "lo": 11.851785714285715,
+        "hi": 11.971428571428572
+      },
+      "q_rank_replacements_per_image": {
+        "mean": 5.808928571428572,
+        "lo": 5.698214285714285,
+        "hi": 5.925
+      },
+      "candidate_fraction": {
+        "mean": 0.14721073643792654,
+        "lo": 0.14314760900786588,
+        "hi": 0.15159833181460056
+      },
+      "token_fraction": {
+        "mean": 0.29469168526785716,
+        "lo": 0.2761247907366072,
+        "hi": 0.3137074497767857
+      }
+    }
+  }
+}

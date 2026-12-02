@@ -1,0 +1,10 @@
+{
+  "split": "test_balanced",
+  "annotations": "data/coco_cd_ovss/annotations/instances_test_balanced.json",
+  "images": 500,
+  "masks_written": 500,
+  "split_file": "outputs/paper_0728/historical_data/coco_cd_ovss/splits/test_balanced.txt",
+  "masks_equal": 500,
+  "original_split_order_restored": true,
+  "release_split_sorted": true
+}

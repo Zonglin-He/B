@@ -1,0 +1,11 @@
+{
+  "images": 1,
+  "steps": 10,
+  "loss_trace_identical": true,
+  "dense_logits_identical": true,
+  "max_dense_logit_diff": 0.0,
+  "layernorm_parameters_identical": true,
+  "cached_text_sizes": [
+    256
+  ]
+}

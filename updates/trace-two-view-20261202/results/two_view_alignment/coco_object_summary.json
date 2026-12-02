@@ -1,0 +1,63 @@
+{
+  "dataset": "coco_object",
+  "population": 5000,
+  "sample_seed": 20261201,
+  "model_seed": 0,
+  "config": {
+    "dataset": "COCOObjectDataset",
+    "data_subdir": "coco_stuff",
+    "resize": [
+      224,
+      224
+    ],
+    "patch_size": [
+      224,
+      224
+    ],
+    "patch_stride": 112,
+    "batch_size": 14,
+    "lr": 0.003,
+    "steps": 29,
+    "trace_max_regions": 34,
+    "trace_view_batch_size": 8,
+    "class_extensions": true,
+    "data_dir": "/home/administ/TRACE/data/coco_mlmp",
+    "cls_entropy_weight": 0
+  },
+  "order_sha256": "4cc3a7e3329e6e42f32b799d3490192903e2c5bb79e864d35a5e29f06fa76238",
+  "images": 420,
+  "episodes": 30,
+  "mIoU": {
+    "two-view": 29.70455634766345,
+    "two-view-aligned": 29.424789578376963
+  },
+  "aligned_minus_baseline": -0.2797667692864856,
+  "paired_episode_bootstrap_ci95": [
+    -0.624253907136495,
+    0.06738459201830063
+  ],
+  "ms_per_image": {
+    "two-view": 358.9921895023768,
+    "two-view-aligned": 358.56561355703025
+  },
+  "diagnostic_views_per_image": 67.6047619047619,
+  "candidate_scores_by_size": {
+    "up_to_4_tokens": {
+      "candidates": 11617,
+      "mean_raw_weight_by_mode": {
+        "two-view": 0.07478476157241211,
+        "two-view-aligned": 0.0723815859068087
+      },
+      "fraction_with_lower_aligned_weight": 0.10226392356029956
+    },
+    "above_4_tokens": {
+      "candidates": 2580,
+      "mean_raw_weight_by_mode": {
+        "two-view": 0.39532540623165713,
+        "two-view-aligned": 0.36389684063019595
+      },
+      "fraction_with_lower_aligned_weight": 0.8205426356589147
+    }
+  },
+  "observed_gt_classes": 79
+}

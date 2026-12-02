@@ -1,5 +1,9 @@
 # B: TRACE Experiment Results
 
+## December 2 Two-view TRACE revision
+
+[Revised manuscript, TRACE code, and experiment evidence](updates/trace-two-view-20261202/README.md) with the eight-dataset local MLMP comparison, reviewer controls, backbone transfer, and latency studies.
+
 ## November17: Complete area_C Results and Paper
 
 [New complete results and paper](updates/trace-area-c-complete-20261117/README.md):26mainconditions,126diagnosticcells,fullcomponent/time controls,sixTENT,context/groups,training-searchhistory and17pagepaper. S5macro+2.1089pp versus fixedMLMP;B16Object/PC60negative;C-specific/equal-time benefits unestablished. Earlier method versions and releases remain unchanged.

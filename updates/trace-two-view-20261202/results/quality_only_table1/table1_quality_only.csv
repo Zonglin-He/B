@@ -1,0 +1,9 @@
+dataset,images,seed0,seed1,seed2,quality_only_mean,quality_only_sample_sd,mlmp,mlmp_source,delta_vs_mlmp,old_three_view_reproduction,delta_vs_old_three_view
+voc20,1449,83.87,83.87,83.87,83.87,0.00,83.76,MLMP Table 5,+0.11,83.86,+0.01
+voc21,1449,52.17,52.17,52.17,52.17,0.00,50.78,MLMP Table 5,+1.39,52.19,-0.02
+pc59,5105,33.42,33.42,33.42,33.42,0.00,31.95,MLMP Table 5,+1.47,33.41,+0.01
+pc60,5105,30.41,30.41,30.41,30.41,0.00,27.99,MLMP Table 5,+2.42,30.41,+0.00
+coco_object,5000,31.99,31.99,31.99,31.99,0.00,28.84,MLMP Table 5,+3.15,32.03,-0.04
+coco_stuff,5000,21.48,21.48,21.48,21.48,0.00,21.25,MLMP Table 5,+0.23,21.48,+0.00
+coco_cd,500,75.23,75.23,75.23,75.23,0.00,71.75,local_baselines,+3.48,75.08,+0.15
+waterbirds_seg,5322,55.31,55.31,55.31,55.31,0.00,51.23,local_baselines,+4.08,55.39,-0.08

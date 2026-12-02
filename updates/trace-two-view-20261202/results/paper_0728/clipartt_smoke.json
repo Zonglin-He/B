@@ -1,0 +1,15 @@
+[
+  {
+    "method": "clipartt",
+    "images": 4,
+    "losses": 10,
+    "scores": {
+      "mIoU": 39.41,
+      "mDice": 51.47,
+      "mAcc": 86.08,
+      "aAcc": 66.12
+    },
+    "seconds": 3.561389356997097,
+    "peak_mib": 3665
+  }
+]

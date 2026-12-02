@@ -1,0 +1,56 @@
+{
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "datasets": {
+    "voc20": {
+      "count": 1449,
+      "classes": 20,
+      "ordered_paths_sha256": "8e53f61dcb58c1135c2e6d8cd3418334e963ed6d8e3e19ea8d851a94ba12286c"
+    },
+    "voc21": {
+      "count": 1449,
+      "classes": 21,
+      "ordered_paths_sha256": "8e53f61dcb58c1135c2e6d8cd3418334e963ed6d8e3e19ea8d851a94ba12286c"
+    },
+    "pc59": {
+      "count": 5105,
+      "classes": 59,
+      "ordered_paths_sha256": "c681991926f02f95cba55cabdc486148af18b13ccc9327be1c997b69c1c58e81"
+    },
+    "pc60": {
+      "count": 5105,
+      "classes": 60,
+      "ordered_paths_sha256": "c681991926f02f95cba55cabdc486148af18b13ccc9327be1c997b69c1c58e81"
+    },
+    "coco_object": {
+      "count": 5000,
+      "classes": 81,
+      "ordered_paths_sha256": "2f0f560604f38921cc898362acb0e3f93bc81c2737b132b187b432e7bbc7c5d1"
+    },
+    "coco_stuff": {
+      "count": 5000,
+      "classes": 171,
+      "ordered_paths_sha256": "9e52099f0e6d25f01419a8ab973cb7b94e25ecab02232dcb71fc1b38c728146f"
+    },
+    "coco_cd": {
+      "count": 500,
+      "classes": 3,
+      "ordered_paths_sha256": "ac9ddc29468d84d2d0dbe6b65d51f6d4b19e1f28151fb25e5ab9e509a68e38bc"
+    },
+    "waterbirds_seg": {
+      "count": 5322,
+      "classes": 3,
+      "ordered_paths_sha256": "fa46c8c5a32c018ef82a1ea294bbf9be66dff4b64c0a70f2344e25a18d1a2187",
+      "split_counts": {
+        "0": 2458,
+        "1": 296,
+        "2": 2568
+      },
+      "metadata_sha256": "307165f782c614a8f30397990eed9a160dc93b381ca1f98cdaac3792362915e0"
+    }
+  }
+}

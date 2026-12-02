@@ -1,0 +1,499 @@
+{
+  "seed": 15167,
+  "fit_images": 16168,
+  "calibration_images": 4042,
+  "val_images": 2000,
+  "source_archive_sha256": "7ff1be44964418441f542a7cc1e1a650e7dc0fc275f5d23252bc9bbdbc977b29",
+  "context_min_area": 0.01,
+  "context_prior_images": 10,
+  "quantiles": [
+    0.2,
+    0.8
+  ],
+  "min_train": 120,
+  "min_calibration": 30,
+  "min_eval_per_stratum": 8,
+  "conditioning": "Jensen-Shannon divergence of the non-class semantic label distribution",
+  "labels": [
+    {
+      "label": 0,
+      "name": "wall",
+      "fit": 8832,
+      "threshold_calibration": 2235,
+      "cutoff_typical": 0.3219225524842975,
+      "cutoff_atypical": 0.516841283716895,
+      "typical": 200,
+      "atypical": 229
+    },
+    {
+      "label": 1,
+      "name": "building",
+      "fit": 4552,
+      "threshold_calibration": 1144,
+      "cutoff_typical": 0.18724560950421684,
+      "cutoff_atypical": 0.39328902708720653,
+      "typical": 109,
+      "atypical": 115
+    },
+    {
+      "label": 2,
+      "name": "sky",
+      "fit": 6312,
+      "threshold_calibration": 1590,
+      "cutoff_typical": 0.2713975953076304,
+      "cutoff_atypical": 0.5100666786098457,
+      "typical": 157,
+      "atypical": 142
+    },
+    {
+      "label": 3,
+      "name": "floor",
+      "fit": 7140,
+      "threshold_calibration": 1806,
+      "cutoff_typical": 0.23394884058944757,
+      "cutoff_atypical": 0.3564423148440006,
+      "typical": 184,
+      "atypical": 175
+    },
+    {
+      "label": 4,
+      "name": "tree",
+      "fit": 4837,
+      "threshold_calibration": 1227,
+      "cutoff_typical": 0.2356124940226943,
+      "cutoff_atypical": 0.4460688917977444,
+      "typical": 108,
+      "atypical": 124
+    },
+    {
+      "label": 5,
+      "name": "ceiling",
+      "fit": 4954,
+      "threshold_calibration": 1232,
+      "cutoff_typical": 0.2054306958302736,
+      "cutoff_atypical": 0.3211720890919654,
+      "typical": 117,
+      "atypical": 123
+    },
+    {
+      "label": 6,
+      "name": "road",
+      "fit": 2991,
+      "threshold_calibration": 759,
+      "cutoff_typical": 0.11754069374629751,
+      "cutoff_atypical": 0.2833278816057963,
+      "typical": 83,
+      "atypical": 85
+    },
+    {
+      "label": 7,
+      "name": "bed",
+      "fit": 1459,
+      "threshold_calibration": 344,
+      "cutoff_typical": 0.13156593762407004,
+      "cutoff_atypical": 0.2116396956205403,
+      "typical": 32,
+      "atypical": 51
+    },
+    {
+      "label": 8,
+      "name": "windowpane",
+      "fit": 3456,
+      "threshold_calibration": 863,
+      "cutoff_typical": 0.19598603575664314,
+      "cutoff_atypical": 0.31127474431559404,
+      "typical": 71,
+      "atypical": 77
+    },
+    {
+      "label": 9,
+      "name": "grass",
+      "fit": 1710,
+      "threshold_calibration": 447,
+      "cutoff_typical": 0.20208850428539202,
+      "cutoff_atypical": 0.38075259494970404,
+      "typical": 33,
+      "atypical": 39
+    },
+    {
+      "label": 10,
+      "name": "cabinet",
+      "fit": 2078,
+      "threshold_calibration": 530,
+      "cutoff_typical": 0.19583064453162213,
+      "cutoff_atypical": 0.29584742119709934,
+      "typical": 49,
+      "atypical": 59
+    },
+    {
+      "label": 11,
+      "name": "sidewalk",
+      "fit": 2157,
+      "threshold_calibration": 559,
+      "cutoff_typical": 0.0986308372410543,
+      "cutoff_atypical": 0.24825955491898397,
+      "typical": 65,
+      "atypical": 48
+    },
+    {
+      "label": 12,
+      "name": "person",
+      "fit": 2481,
+      "threshold_calibration": 620,
+      "cutoff_typical": 0.36252446269655375,
+      "cutoff_atypical": 0.5004562359705461,
+      "typical": 77,
+      "atypical": 68
+    },
+    {
+      "label": 13,
+      "name": "earth",
+      "fit": 1259,
+      "threshold_calibration": 354,
+      "cutoff_typical": 0.2482905619358632,
+      "cutoff_atypical": 0.42477673087164297,
+      "typical": 33,
+      "atypical": 39
+    },
+    {
+      "label": 14,
+      "name": "door",
+      "fit": 2221,
+      "threshold_calibration": 544,
+      "cutoff_typical": 0.19558762883295389,
+      "cutoff_atypical": 0.3136657013083181,
+      "typical": 60,
+      "atypical": 51
+    },
+    {
+      "label": 15,
+      "name": "table",
+      "fit": 2730,
+      "threshold_calibration": 616,
+      "cutoff_typical": 0.18606576048825135,
+      "cutoff_atypical": 0.2926590765194385,
+      "typical": 65,
+      "atypical": 69
+    },
+    {
+      "label": 16,
+      "name": "mountain",
+      "fit": 1164,
+      "threshold_calibration": 327,
+      "cutoff_typical": 0.22185063967264196,
+      "cutoff_atypical": 0.3861491244802233,
+      "typical": 22,
+      "atypical": 29
+    },
+    {
+      "label": 17,
+      "name": "plant",
+      "fit": 2112,
+      "threshold_calibration": 514,
+      "cutoff_typical": 0.33133862459594393,
+      "cutoff_atypical": 0.4687978754840264,
+      "typical": 56,
+      "atypical": 73
+    },
+    {
+      "label": 18,
+      "name": "curtain",
+      "fit": 1639,
+      "threshold_calibration": 409,
+      "cutoff_typical": 0.17119212578531723,
+      "cutoff_atypical": 0.2904672325323561,
+      "typical": 32,
+      "atypical": 39
+    },
+    {
+      "label": 19,
+      "name": "chair",
+      "fit": 2138,
+      "threshold_calibration": 502,
+      "cutoff_typical": 0.18767616792472797,
+      "cutoff_atypical": 0.2953688403238771,
+      "typical": 46,
+      "atypical": 45
+    },
+    {
+      "label": 20,
+      "name": "car",
+      "fit": 1761,
+      "threshold_calibration": 459,
+      "cutoff_typical": 0.10216609465975597,
+      "cutoff_atypical": 0.255584225770239,
+      "typical": 46,
+      "atypical": 51
+    },
+    {
+      "label": 21,
+      "name": "water",
+      "fit": 507,
+      "threshold_calibration": 140,
+      "cutoff_typical": 0.28238569843189054,
+      "cutoff_atypical": 0.5008012767603409,
+      "typical": 15,
+      "atypical": 8
+    },
+    {
+      "label": 22,
+      "name": "painting",
+      "fit": 2005,
+      "threshold_calibration": 496,
+      "cutoff_typical": 0.17540984402442583,
+      "cutoff_atypical": 0.2683051490287645,
+      "typical": 42,
+      "atypical": 60
+    },
+    {
+      "label": 23,
+      "name": "sofa",
+      "fit": 936,
+      "threshold_calibration": 198,
+      "cutoff_typical": 0.14151501634005798,
+      "cutoff_atypical": 0.2318486489830622,
+      "typical": 26,
+      "atypical": 19
+    },
+    {
+      "label": 24,
+      "name": "shelf",
+      "fit": 872,
+      "threshold_calibration": 221,
+      "cutoff_typical": 0.23819748533202997,
+      "cutoff_atypical": 0.34659794568686175,
+      "typical": 30,
+      "atypical": 29
+    },
+    {
+      "label": 25,
+      "name": "house",
+      "fit": 429,
+      "threshold_calibration": 134,
+      "cutoff_typical": 0.21429859162370177,
+      "cutoff_atypical": 0.37992048571325043,
+      "typical": 11,
+      "atypical": 8
+    },
+    {
+      "label": 26,
+      "name": "sea",
+      "fit": 495,
+      "threshold_calibration": 117,
+      "cutoff_typical": 0.1736698143859389,
+      "cutoff_atypical": 0.3287236469266787,
+      "typical": 12,
+      "atypical": 16
+    },
+    {
+      "label": 27,
+      "name": "mirror",
+      "fit": 859,
+      "threshold_calibration": 224,
+      "cutoff_typical": 0.19038418970583484,
+      "cutoff_atypical": 0.2855388247895867,
+      "typical": 14,
+      "atypical": 10
+    },
+    {
+      "label": 28,
+      "name": "rug",
+      "fit": 830,
+      "threshold_calibration": 188,
+      "cutoff_typical": 0.17783176244273247,
+      "cutoff_atypical": 0.29408913526620234,
+      "typical": 21,
+      "atypical": 18
+    },
+    {
+      "label": 29,
+      "name": "field",
+      "fit": 357,
+      "threshold_calibration": 86,
+      "cutoff_typical": 0.17540814847852534,
+      "cutoff_atypical": 0.34699476081127784,
+      "typical": 11,
+      "atypical": 8
+    },
+    {
+      "label": 30,
+      "name": "armchair",
+      "fit": 855,
+      "threshold_calibration": 212,
+      "cutoff_typical": 0.15661228473301667,
+      "cutoff_atypical": 0.2583435755066988,
+      "typical": 23,
+      "atypical": 19
+    },
+    {
+      "label": 32,
+      "name": "fence",
+      "fit": 775,
+      "threshold_calibration": 205,
+      "cutoff_typical": 0.2359986488259598,
+      "cutoff_atypical": 0.41288421005704096,
+      "typical": 22,
+      "atypical": 21
+    },
+    {
+      "label": 34,
+      "name": "rock",
+      "fit": 490,
+      "threshold_calibration": 113,
+      "cutoff_typical": 0.3116270117985535,
+      "cutoff_atypical": 0.4666051667330626,
+      "typical": 19,
+      "atypical": 8
+    },
+    {
+      "label": 36,
+      "name": "lamp",
+      "fit": 1240,
+      "threshold_calibration": 291,
+      "cutoff_typical": 0.17515883092435008,
+      "cutoff_atypical": 0.2879519926302595,
+      "typical": 29,
+      "atypical": 20
+    },
+    {
+      "label": 38,
+      "name": "railing",
+      "fit": 494,
+      "threshold_calibration": 106,
+      "cutoff_typical": 0.2820906371445104,
+      "cutoff_atypical": 0.4460675715146865,
+      "typical": 14,
+      "atypical": 15
+    },
+    {
+      "label": 39,
+      "name": "cushion",
+      "fit": 887,
+      "threshold_calibration": 193,
+      "cutoff_typical": 0.16238497151678957,
+      "cutoff_atypical": 0.2545969301900595,
+      "typical": 28,
+      "atypical": 27
+    },
+    {
+      "label": 41,
+      "name": "box",
+      "fit": 556,
+      "threshold_calibration": 118,
+      "cutoff_typical": 0.2754947985524631,
+      "cutoff_atypical": 0.4548559314905676,
+      "typical": 20,
+      "atypical": 17
+    },
+    {
+      "label": 42,
+      "name": "column",
+      "fit": 555,
+      "threshold_calibration": 127,
+      "cutoff_typical": 0.20219526887746614,
+      "cutoff_atypical": 0.35074540324558284,
+      "typical": 16,
+      "atypical": 16
+    },
+    {
+      "label": 43,
+      "name": "signboard",
+      "fit": 696,
+      "threshold_calibration": 173,
+      "cutoff_typical": 0.22020493997342921,
+      "cutoff_atypical": 0.4738804325876515,
+      "typical": 18,
+      "atypical": 19
+    },
+    {
+      "label": 47,
+      "name": "sink",
+      "fit": 542,
+      "threshold_calibration": 151,
+      "cutoff_typical": 0.17506610407710674,
+      "cutoff_atypical": 0.2701302070032081,
+      "typical": 14,
+      "atypical": 15
+    },
+    {
+      "label": 50,
+      "name": "refrigerator",
+      "fit": 297,
+      "threshold_calibration": 88,
+      "cutoff_typical": 0.1428370023653376,
+      "cutoff_atypical": 0.2383478915800658,
+      "typical": 16,
+      "atypical": 8
+    },
+    {
+      "label": 53,
+      "name": "stairs",
+      "fit": 370,
+      "threshold_calibration": 98,
+      "cutoff_typical": 0.2763125164637831,
+      "cutoff_atypical": 0.44557979867171804,
+      "typical": 15,
+      "atypical": 19
+    },
+    {
+      "label": 57,
+      "name": "pillow",
+      "fit": 619,
+      "threshold_calibration": 130,
+      "cutoff_typical": 0.1025866034208563,
+      "cutoff_atypical": 0.16417417655919012,
+      "typical": 17,
+      "atypical": 24
+    },
+    {
+      "label": 64,
+      "name": "coffee table",
+      "fit": 510,
+      "threshold_calibration": 107,
+      "cutoff_typical": 0.1341840569692908,
+      "cutoff_atypical": 0.23342004263720684,
+      "typical": 15,
+      "atypical": 9
+    },
+    {
+      "label": 66,
+      "name": "flower",
+      "fit": 416,
+      "threshold_calibration": 105,
+      "cutoff_typical": 0.25487258451328104,
+      "cutoff_atypical": 0.41981037808559435,
+      "typical": 11,
+      "atypical": 10
+    },
+    {
+      "label": 71,
+      "name": "stove",
+      "fit": 305,
+      "threshold_calibration": 74,
+      "cutoff_typical": 0.12583056126673406,
+      "cutoff_atypical": 0.20498459285414983,
+      "typical": 12,
+      "atypical": 12
+    },
+    {
+      "label": 85,
+      "name": "chandelier",
+      "fit": 368,
+      "threshold_calibration": 82,
+      "cutoff_typical": 0.15360516887961073,
+      "cutoff_atypical": 0.23670189397658356,
+      "typical": 11,
+      "atypical": 8
+    },
+    {
+      "label": 124,
+      "name": "microwave",
+      "fit": 155,
+      "threshold_calibration": 46,
+      "cutoff_typical": 0.1278975523098602,
+      "cutoff_atypical": 0.20243927217055094,
+      "typical": 8,
+      "atypical": 12
+    }
+  ]
+}

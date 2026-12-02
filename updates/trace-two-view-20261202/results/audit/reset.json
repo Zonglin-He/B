@@ -1,0 +1,64 @@
+{
+  "full_bytes": 932051972,
+  "trainable_bytes": 409600,
+  "ms_per_reset_median": {
+    "full": 3.460220340057276,
+    "small": 0.2950002596480772
+  },
+  "ms_per_reset_runs": {
+    "full": [
+      3.4194663597736508,
+      3.458450319012627,
+      3.450518879108131,
+      3.4619903611019254,
+      3.517421440919861,
+      3.463653039652854
+    ],
+    "small": [
+      0.28408683952875435,
+      0.297287639696151,
+      0.29312899918295443,
+      0.29687152011319995,
+      0.2839259593747556,
+      0.29950639931485057
+    ]
+  },
+  "checks": [
+    {
+      "image": "2007_000033.jpg",
+      "max_logit_error": 0.0,
+      "equal_loss_trajectory": true,
+      "changed_pixels": 0
+    },
+    {
+      "image": "2007_000042.jpg",
+      "max_logit_error": 0.0,
+      "equal_loss_trajectory": true,
+      "changed_pixels": 0
+    },
+    {
+      "image": "2007_000061.jpg",
+      "max_logit_error": 0.0,
+      "equal_loss_trajectory": true,
+      "changed_pixels": 0
+    },
+    {
+      "image": "2007_000123.jpg",
+      "max_logit_error": 0.0,
+      "equal_loss_trajectory": true,
+      "changed_pixels": 0
+    },
+    {
+      "image": "2007_000129.jpg",
+      "max_logit_error": 0.0,
+      "equal_loss_trajectory": true,
+      "changed_pixels": 0
+    },
+    {
+      "image": "2007_000175.jpg",
+      "max_logit_error": 0.0,
+      "equal_loss_trajectory": true,
+      "changed_pixels": 0
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "setting": "trace_k12_s4_r6",
+  "episodes": [
+    {
+      "episode": 0,
+      "images": 14,
+      "probes": 150,
+      "elapsed_ms": 756.9400589563884,
+      "probe_forward_ms": 250.2316493988037,
+      "probe_encoder_ms": 224.63267421722412,
+      "probe_head_ms": 25.59897518157959
+    },
+    {
+      "episode": 5,
+      "images": 14,
+      "probes": 166,
+      "elapsed_ms": 545.2207259950228,
+      "probe_forward_ms": 275.8381118774414,
+      "probe_encoder_ms": 247.57644939422607,
+      "probe_head_ms": 28.261662483215332
+    },
+    {
+      "episode": 10,
+      "images": 14,
+      "probes": 170,
+      "elapsed_ms": 551.0802289936692,
+      "probe_forward_ms": 284.8819856643677,
+      "probe_encoder_ms": 256.158625125885,
+      "probe_head_ms": 28.723360538482666
+    },
+    {
+      "episode": 15,
+      "images": 14,
+      "probes": 154,
+      "elapsed_ms": 529.9799499916844,
+      "probe_forward_ms": 257.1901431083679,
+      "probe_encoder_ms": 231.55017566680908,
+      "probe_head_ms": 25.639967441558838
+    },
+    {
+      "episode": 20,
+      "images": 14,
+      "probes": 196,
+      "elapsed_ms": 604.6172120259143,
+      "probe_forward_ms": 334.7139835357666,
+      "probe_encoder_ms": 301.1311664581299,
+      "probe_head_ms": 33.58281707763672
+    },
+    {
+      "episode": 25,
+      "images": 14,
+      "probes": 166,
+      "elapsed_ms": 546.07850802131,
+      "probe_forward_ms": 279.3996801376343,
+      "probe_encoder_ms": 251.57379341125488,
+      "probe_head_ms": 27.825886726379395
+    },
+    {
+      "episode": 30,
+      "images": 14,
+      "probes": 158,
+      "elapsed_ms": 527.4565879954025,
+      "probe_forward_ms": 262.03241634368896,
+      "probe_encoder_ms": 235.61814403533936,
+      "probe_head_ms": 26.41427230834961
+    },
+    {
+      "episode": 35,
+      "images": 14,
+      "probes": 150,
+      "elapsed_ms": 514.3920310074463,
+      "probe_forward_ms": 248.6469430923462,
+      "probe_encoder_ms": 222.8130874633789,
+      "probe_head_ms": 25.833855628967285
+    }
+  ],
+  "per_image_ms": {
+    "elapsed_ms": 38.971482357564604,
+    "probe_forward_ms": 19.843632760502043,
+    "probe_encoder_ms": 17.843392763819015,
+    "probe_head_ms": 2.00023999668303
+  }
+}

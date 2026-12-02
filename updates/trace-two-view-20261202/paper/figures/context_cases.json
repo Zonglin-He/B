@@ -1,0 +1,32 @@
+[
+  {
+    "image": "/home/administ/TRACE/data/coco_cd_ovss/images/train2017/000000526225.jpg",
+    "cls": 1,
+    "area": 14,
+    "kappa": 0.8681124448776245,
+    "weight": 0.2666332721710205,
+    "initial_correct": 14,
+    "n_valid": 14,
+    "correct_to_wrong": 3,
+    "wrong_to_correct": 0,
+    "episode": 15,
+    "name": "cat",
+    "weak": 0.2666332721710205,
+    "pert": 0.6678993701934814
+  },
+  {
+    "image": "/home/administ/TRACE/data/coco_cd_ovss/images/train2017/000000302845.jpg",
+    "cls": 1,
+    "area": 21,
+    "kappa": 0.9174142479896545,
+    "weight": 0.5560214519500732,
+    "initial_correct": 19,
+    "n_valid": 21,
+    "correct_to_wrong": 0,
+    "wrong_to_correct": 0,
+    "episode": 9,
+    "name": "cat",
+    "weak": 0.5560214519500732,
+    "pert": 0.7514289617538452
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "frozen": {
+    "resized": {
+      "mIoU": 74.95,
+      "mDice": 83.02,
+      "mAcc": 86.92,
+      "aAcc": 90.97
+    },
+    "native": {
+      "mIoU": 74.88,
+      "mDice": 83.0,
+      "mAcc": 86.96,
+      "aAcc": 90.96
+    }
+  },
+  "full": {
+    "resized": {
+      "mIoU": 79.12,
+      "mDice": 85.03,
+      "mAcc": 89.35,
+      "aAcc": 93.47
+    },
+    "native": {
+      "mIoU": 78.83,
+      "mDice": 84.87,
+      "mAcc": 89.26,
+      "aAcc": 93.36
+    }
+  }
+}

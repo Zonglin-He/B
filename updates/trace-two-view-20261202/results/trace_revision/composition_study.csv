@@ -1,0 +1,16 @@
+composition,method,batch,images,mIoU
+homogeneous,quality,4,496,66.19866378333869
+homogeneous,mlmp,4,496,71.34120839228343
+homogeneous,frozen,4,496,62.82070940322212
+mixed_class,quality,4,496,69.11654326436475
+mixed_class,mlmp,4,496,71.62449362173575
+mixed_class,frozen,4,496,62.82070940322212
+mixed_scene,quality,4,496,66.77254155745547
+mixed_scene,mlmp,4,496,71.27936234745077
+mixed_scene,frozen,4,496,62.82070940322212
+mixed_both,quality,4,496,68.44680970382426
+mixed_both,mlmp,4,496,71.82073151072369
+mixed_both,frozen,4,496,62.82070940322212
+large_mixed,quality,16,496,74.82644788983296
+large_mixed,mlmp,16,496,71.1930661347665
+large_mixed,frozen,16,496,62.82009673814915
